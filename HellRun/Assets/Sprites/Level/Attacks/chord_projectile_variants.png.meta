@@ -1,0 +1,295 @@
+fileFormatVersion: 2
+guid: 23a7de27488d5d444987b9b5313a43fe
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8414327907560548085
+    second: chord_projectile_variants_0
+  - first:
+      213: 6455363634518890949
+    second: chord_projectile_variants_1
+  - first:
+      213: -7224095367111129171
+    second: chord_projectile_variants_2
+  - first:
+      213: 3693852958550613908
+    second: chord_projectile_variants_3
+  - first:
+      213: 3283589540136823619
+    second: chord_projectile_variants_4
+  - first:
+      213: 6707951524122799682
+    second: chord_projectile_variants_5
+  - first:
+      213: 4412446214663319371
+    second: chord_projectile_variants_6
+  - first:
+      213: -3075003909005619403
+    second: chord_projectile_variants_7
+  - first:
+      213: -1095922696207947143
+    second: chord_projectile_variants_8
+  - first:
+      213: -5869941346288176633
+    second: chord_projectile_variants_9
+  - first:
+      213: 8863905624319069906
+    second: chord_projectile_variants_10
+  - first:
+      213: -8187593855905438660
+    second: chord_projectile_variants_11
+  - first:
+      213: 8592454101150856235
+    second: chord_projectile_variants_12
+  - first:
+      213: 8157921049413445363
+    second: chord_projectile_variants_13
+  - first:
+      213: -2961809914800211201
+    second: chord_projectile_variants_14
+  - first:
+      213: 3072397449881727055
+    second: chord_projectile_variants_15
+  - first:
+      213: -837666913447645866
+    second: chord_projectile_variants_16
+  - first:
+      213: 4236034443166661667
+    second: chord_projectile_variants_17
+  - first:
+      213: -3411214847111370313
+    second: chord_projectile_variants_18
+  - first:
+      213: -7736545039974756053
+    second: chord_projectile_variants_19
+  - first:
+      213: 3836314424381606820
+    second: chord_projectile_variants_20
+  - first:
+      213: 1554045084840719949
+    second: chord_projectile_variants_21
+  - first:
+      213: 8219239428813684376
+    second: chord_projectile_variants_22
+  - first:
+      213: -5489401361979495021
+    second: chord_projectile_variants_23
+  - first:
+      213: -312938146479324267
+    second: chord_projectile_variants_24
+  - first:
+      213: -7528166595755330738
+    second: chord_projectile_variants_25
+  - first:
+      213: 6249494100222663420
+    second: chord_projectile_variants_26
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 566.178
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: EProjectile
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 724
+        height: 724
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a115f2bf61eaf2468689ad3f4ab8277
+      internalID: -1759935090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BProjectile
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 0
+        width: 724
+        height: 724
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae7b545f66e49ad4f8e19b778cd3bd30
+      internalID: -1390063177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AProjectile
+      rect:
+        serializedVersion: 2
+        x: 1448
+        y: 0
+        width: 724
+        height: 724
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8b915f9f76df114c8898624f98132e5
+      internalID: 808511251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 19cd072eb74810f498689134dfef8637
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      AProjectile: 808511251
+      BProjectile: -1390063177
+      EProjectile: -1759935090
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

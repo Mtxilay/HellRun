@@ -6,7 +6,7 @@ public class CrystalPickup : MonoBehaviour
     public static int CollectedThisRun { get; private set; }
     public static event Action<int> OnCrystalsCollected;
 
-    private int crystalValue;
+    [SerializeField, Min(1)] private int crystalValue = 5;
     private bool collected;
 
     public static void ResetRun()

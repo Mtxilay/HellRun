@@ -1,5 +1,6 @@
 
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class NormalAttack : MonoBehaviour
 {
@@ -8,14 +9,18 @@ public class NormalAttack : MonoBehaviour
 
     [SerializeField] private Sprite spriteD;
     [SerializeField] private Sprite spriteE;
-    [SerializeField] private Sprite spriteF;
+    [FormerlySerializedAs("spriteF")]
+    [SerializeField] private Sprite spriteB;
     [SerializeField] private Sprite spriteG;    
+    [SerializeField] private Sprite spriteA;
 
     private Transform laser;
     private Vector3 origin;
 
     private float damage;
     private ChordType chord;
+    private bool enemyProjectile;
+    private Vector2 direction = Vector2.up;
 
     private void Awake()
     {
@@ -35,7 +40,16 @@ public class NormalAttack : MonoBehaviour
     {
         this.damage = damage;
         this.chord = chord;
-        this.GetComponentInChildren<SpriteRenderer>().sprite = GetSpriteForChord(chord);
+        Sprite sprite = GetSpriteForChord(chord);
+        this.GetComponentInChildren<SpriteRenderer>().sprite = sprite != null ? sprite : spriteD;
+    }
+
+    public void InitializeEnemy(float damage, Sprite projectileSprite = null)
+    {
+        this.damage = damage;
+        enemyProjectile = true;
+        direction = Vector2.down;
+        if (projectileSprite != null) GetComponentInChildren<SpriteRenderer>().sprite = projectileSprite;
     }
 
     private void Update()
@@ -45,22 +59,31 @@ public class NormalAttack : MonoBehaviour
 
     private void AdvanceProjectile()
     {
-        bool finished = laser.transform.position.y >= origin.y + maxLength;
+        float traveled = Vector2.Dot((Vector2)(laser.position - origin), direction);
+        bool finished = traveled >= maxLength;
 
-        // RaycastAll returns nearest hits first; ignore non-monster colliders.
-        foreach (RaycastHit2D hit in Physics2D.RaycastAll(origin, Vector2.up, maxLength))
+        // Both projectile types ignore colliders belonging to the wrong target.
+        foreach (RaycastHit2D hit in Physics2D.RaycastAll(origin, direction, maxLength))
         {
-            MonsterHealth monster = hit.collider.GetComponentInParent<MonsterHealth>();
-            if (monster == null)
-                continue;
-            if (laser.transform.position.y <= hit.point.y)
-                break;
-            monster.onDamage(damage, chord);
+            if (enemyProjectile)
+            {
+                var player = hit.collider.GetComponentInParent<PlayerGuitar>();
+                if (player == null) continue;
+                if (traveled < hit.distance) break;
+                player.TakeDamage(damage);
+            }
+            else
+            {
+                var monster = hit.collider.GetComponentInParent<MonsterHealth>();
+                if (monster == null) continue;
+                if (traveled < hit.distance) break;
+                monster.onDamage(damage, chord);
+            }
             finished = true;
             break;
         }
 
-        laser.transform.position +=Time.deltaTime * Vector3.up * Speed; 
+        laser.transform.position += Time.deltaTime * (Vector3)direction * Speed;
 
         if(finished)
         {
@@ -78,10 +101,12 @@ public class NormalAttack : MonoBehaviour
                 return spriteD;
             case ChordType.E:
                 return spriteE;
-            case ChordType.F:
-                return spriteF;
+            case ChordType.B:
+                return spriteB;
             case ChordType.G:
                 return spriteG;
+            case ChordType.A:
+                return spriteA;
             default:
                 Debug.LogWarning("Unknown chord type: " + chord);
                 return null;

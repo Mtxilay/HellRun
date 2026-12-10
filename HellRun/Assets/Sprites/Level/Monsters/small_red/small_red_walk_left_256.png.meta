@@ -1,0 +1,899 @@
+fileFormatVersion: 2
+guid: 958347425f4c892448cf2834ce73971a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1584085252775431867
+    second: small_red_walk_left_256_0
+  - first:
+      213: 4129151064525376515
+    second: small_red_walk_left_256_1
+  - first:
+      213: 7813106075883333412
+    second: small_red_walk_left_256_2
+  - first:
+      213: -4643323714459703831
+    second: small_red_walk_left_256_3
+  - first:
+      213: -9207817020772618571
+    second: small_red_walk_left_256_4
+  - first:
+      213: -3018461949115577492
+    second: small_red_walk_left_256_5
+  - first:
+      213: 4406460264718483762
+    second: small_red_walk_left_256_6
+  - first:
+      213: 8741661980835231616
+    second: small_red_walk_left_256_7
+  - first:
+      213: -3110743737726397975
+    second: small_red_walk_left_256_8
+  - first:
+      213: 3512069221929598917
+    second: small_red_walk_left_256_9
+  - first:
+      213: 2931826613808493520
+    second: small_red_walk_left_256_10
+  - first:
+      213: 3348924251945826405
+    second: small_red_walk_left_256_11
+  - first:
+      213: -7093141559603417388
+    second: small_red_walk_left_256_12
+  - first:
+      213: -5746065824660342230
+    second: small_red_walk_left_256_13
+  - first:
+      213: 6284542616954483705
+    second: small_red_walk_left_256_14
+  - first:
+      213: 4116493846484242490
+    second: small_red_walk_left_256_15
+  - first:
+      213: -2213322682036814963
+    second: small_red_walk_left_256_16
+  - first:
+      213: -51120687534488165
+    second: small_red_walk_left_256_17
+  - first:
+      213: 3751315320138909599
+    second: small_red_walk_left_256_18
+  - first:
+      213: -3711255757787881534
+    second: small_red_walk_left_256_19
+  - first:
+      213: 921752188047369247
+    second: small_red_walk_left_256_20
+  - first:
+      213: -2174237021730452794
+    second: small_red_walk_left_256_21
+  - first:
+      213: -8833975197020665207
+    second: small_red_walk_left_256_22
+  - first:
+      213: 501643452191301447
+    second: small_red_walk_left_256_23
+  - first:
+      213: -6410666564642554506
+    second: small_red_walk_left_256_24
+  - first:
+      213: 10217995996901256
+    second: small_red_walk_left_256_25
+  - first:
+      213: 6554425379379678909
+    second: small_red_walk_left_256_26
+  - first:
+      213: -3338854378339371413
+    second: small_red_walk_left_256_27
+  - first:
+      213: 4429551930261586614
+    second: small_red_walk_left_256_28
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 200
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 256
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: small_red_walk_left_256_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 256
+        height: 248
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 541b26efad2340ae0800000000000000
+      internalID: -1584085252775431867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_red_walk_left_256_1
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 229
+        width: 10
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30c06f81401bd4930800000000000000
+      internalID: 4129151064525376515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_red_walk_left_256_2
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 207
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 427e875949abd6c60800000000000000
+      internalID: 7813106075883333412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_red_walk_left_256_3
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 203
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e56b7edea99f8fb0800000000000000
+      internalID: -4643323714459703831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_red_walk_left_256_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 188
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5be6d086433473080800000000000000
+      internalID: -9207817020772618571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_red_walk_left_256_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 101
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6bceea89d44c16d0800000000000000
+      internalID: -3018461949115577492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_red_walk_left_256_6
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 107
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2314b6ba344e62d30800000000000000
+      internalID: 4406460264718483762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_red_walk_left_256_7
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 104
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 087b83a914f905970800000000000000
+      internalID: 8741661980835231616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_red_walk_left_256_8
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 94
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e11c8d4d0b64d4d0800000000000000
+      internalID: -3110743737726397975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_red_walk_left_256_9
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 91
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cf32bf79506db030800000000000000
+      internalID: 3512069221929598917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_red_walk_left_256_10
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 58
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d3771395c0ffa820800000000000000
+      internalID: 2931826613808493520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_red_walk_left_256_11
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 53
+        width: 14
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 568fbe02dd4c97e20800000000000000
+      internalID: 3348924251945826405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_red_walk_left_256_12
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 39
+        width: 18
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4de27462559109d90800000000000000
+      internalID: -7093141559603417388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_red_walk_left_256_13
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 35
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2abb11939fd140b0800000000000000
+      internalID: -5746065824660342230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_red_walk_left_256_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 39
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f33063963e273750800000000000000
+      internalID: 6284542616954483705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_red_walk_left_256_15
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 30
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3056cfd759b02930800000000000000
+      internalID: 4116493846484242490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_red_walk_left_256_16
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 24
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8b71e35fb2b841e0800000000000000
+      internalID: -2213322682036814963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_red_walk_left_256_17
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 23
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9545da61026a4ff0800000000000000
+      internalID: -51120687534488165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_red_walk_left_256_18
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 15
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f974c5988695f0430800000000000000
+      internalID: 3751315320138909599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_red_walk_left_256_19
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 19
+        width: 14
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cf1e662d88fe7cc0800000000000000
+      internalID: -3711255757787881534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_red_walk_left_256_20
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 15
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f14a08b3bb8bacc00800000000000000
+      internalID: 921752188047369247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_red_walk_left_256_21
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 15
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cac046c2fe83d1e0800000000000000
+      internalID: -2174237021730452794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_red_walk_left_256_22
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 0
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98ac8fadc5a676580800000000000000
+      internalID: -8833975197020665207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_red_walk_left_256_23
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 9
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74f53cbdf0236f600800000000000000
+      internalID: 501643452191301447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_red_walk_left_256_24
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 7
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67db10189bcb807a0800000000000000
+      internalID: -6410666564642554506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_red_walk_left_256_25
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 8
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88f26b5963d442000800000000000000
+      internalID: 10217995996901256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_red_walk_left_256_26
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 11
+        width: 5
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbe0bbcd72ff5fa50800000000000000
+      internalID: 6554425379379678909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_red_walk_left_256_27
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 0
+        width: 9
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b66f25602a10aa1d0800000000000000
+      internalID: -3338854378339371413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_red_walk_left_256_28
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 0
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b24365030ee87d30800000000000000
+      internalID: 4429551930261586614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      small_red_walk_left_256_0: -1584085252775431867
+      small_red_walk_left_256_1: 4129151064525376515
+      small_red_walk_left_256_10: 2931826613808493520
+      small_red_walk_left_256_11: 3348924251945826405
+      small_red_walk_left_256_12: -7093141559603417388
+      small_red_walk_left_256_13: -5746065824660342230
+      small_red_walk_left_256_14: 6284542616954483705
+      small_red_walk_left_256_15: 4116493846484242490
+      small_red_walk_left_256_16: -2213322682036814963
+      small_red_walk_left_256_17: -51120687534488165
+      small_red_walk_left_256_18: 3751315320138909599
+      small_red_walk_left_256_19: -3711255757787881534
+      small_red_walk_left_256_2: 7813106075883333412
+      small_red_walk_left_256_20: 921752188047369247
+      small_red_walk_left_256_21: -2174237021730452794
+      small_red_walk_left_256_22: -8833975197020665207
+      small_red_walk_left_256_23: 501643452191301447
+      small_red_walk_left_256_24: -6410666564642554506
+      small_red_walk_left_256_25: 10217995996901256
+      small_red_walk_left_256_26: 6554425379379678909
+      small_red_walk_left_256_27: -3338854378339371413
+      small_red_walk_left_256_28: 4429551930261586614
+      small_red_walk_left_256_3: -4643323714459703831
+      small_red_walk_left_256_4: -9207817020772618571
+      small_red_walk_left_256_5: -3018461949115577492
+      small_red_walk_left_256_6: 4406460264718483762
+      small_red_walk_left_256_7: 8741661980835231616
+      small_red_walk_left_256_8: -3110743737726397975
+      small_red_walk_left_256_9: 3512069221929598917
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

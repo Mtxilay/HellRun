@@ -4,6 +4,8 @@ public class PlayerAttacker : MonoBehaviour
 {
     private NormalAttack normalAttack;
     private PlayerGuitar playerGuitar;
+    private PlayerRage playerRage;
+    private LevelManager levelManager;
     [SerializeField] private float attackCooldown = 0.3f;
     private float nextAttackTime;
 
@@ -11,18 +13,22 @@ public class PlayerAttacker : MonoBehaviour
     void Awake()
     {
         playerGuitar = this.gameObject.GetComponentInParent<PlayerGuitar>();
+        playerRage = GetComponentInParent<PlayerRage>();
+        levelManager = GetComponentInParent<LevelManager>();
     }
 
 
     public void NormalAttack(string chordString)
     {
+        ChordType chordType = (ChordType)System.Enum.Parse(typeof(ChordType), chordString);
+        if (!levelManager.IsChordUnlocked(chordType)) return;
         if (Time.time < nextAttackTime)
             return;
 
         nextAttackTime = Time.time + attackCooldown;
 
-        ChordType chordType = (ChordType)System.Enum.Parse(typeof(ChordType), chordString);
         normalAttack = Instantiate(Resources.Load<NormalAttack>("Prefabs/Attacks/NormalAttack"), this.transform.position, Quaternion.identity);
-        normalAttack.Initialize(playerGuitar.Damage, chordType);
+        float multiplier = playerRage != null ? playerRage.DamageMultiplier : 1;
+        normalAttack.Initialize(playerGuitar.Damage * multiplier, chordType);
     }
 }

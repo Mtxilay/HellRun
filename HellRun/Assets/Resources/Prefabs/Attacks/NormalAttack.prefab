@@ -48,9 +48,10 @@ MonoBehaviour:
   Speed: 20
   maxLength: 15
   spriteD: {fileID: 21300000, guid: 6faa403be07836c4ca7f71193d431022, type: 3}
-  spriteE: {fileID: 0}
-  spriteF: {fileID: 0}
+  spriteE: {fileID: -1759935090, guid: 23a7de27488d5d444987b9b5313a43fe, type: 3}
+  spriteB: {fileID: -1390063177, guid: 23a7de27488d5d444987b9b5313a43fe, type: 3}
   spriteG: {fileID: 21300000, guid: 3626cc6430ca5684394a98e2446fc22e, type: 3}
+  spriteA: {fileID: 808511251, guid: 23a7de27488d5d444987b9b5313a43fe, type: 3}
 --- !u!1 &8084278554281380842
 GameObject:
   m_ObjectHideFlags: 0

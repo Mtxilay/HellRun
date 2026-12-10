@@ -3,60 +3,32 @@ using UnityEngine;
 public class MonsterHealth : MonoBehaviour
 {
     public int maxHealth = 100;
-    private float currentHealth;
-
-    private float chordMultiplier = 1;
-
-    private float rythemMultiplier = 1;
     [SerializeField] private ChordType chordType;
-    
+    [SerializeField, Min(1)] private float rageRewardMultiplier = 1;
+    private float currentHealth;
+    private bool dead;
+    private LevelManager levelManager;
+    private CrystalDispener drops;
+    public ChordType Chord => chordType;
+    public bool IsDead => dead;
 
-    void Start()
+    private void Awake()
     {
         currentHealth = maxHealth;
+        levelManager = GetComponentInParent<LevelManager>();
+        drops = GetComponent<CrystalDispener>();
     }
 
-    public void onDamage(float damage, ChordType chordType)
+    public void onDamage(float damage, ChordType attackChord)
     {
-        CalculateMultipliers(chordType);
-        currentHealth -= damage * chordMultiplier * rythemMultiplier;
-        if (currentHealth <= 0)
-        {
-            Die();
-        }
-    }
-
-
-    void Die()
-    {
-        this.gameObject.GetComponent<CrystalDispener>().DropBasicCrystal();
-        Destroy(this.gameObject);
-    }
-
-    void CalculateMultipliers(ChordType chordType)
-    {
-        if (chordType == this.chordType)
-        {
-            chordMultiplier = 1f;
-        }
-        else
-        {
-            chordMultiplier = 0.5f;
-        }
-
-        if (CheckRhythm())
-        {
-            rythemMultiplier = 1f;
-        }
-        else
-        {
-            rythemMultiplier = 0.5f;
-        }
-    }
-
-    private bool CheckRhythm()
-    {
-        // Implement rhythm checking logic here
-        return true; // Placeholder
+        if (dead || damage <= 0) return;
+        bool matched = attackChord == chordType;
+        levelManager?.PlayMonsterHitSound();
+        currentHealth -= damage * (matched ? 1 : 0.5f);
+        if (currentHealth > 0) return;
+        dead = true;
+        levelManager?.RegisterKill(matched, rageRewardMultiplier);
+        drops?.DropBasicCrystal();
+        Destroy(gameObject);
     }
 }

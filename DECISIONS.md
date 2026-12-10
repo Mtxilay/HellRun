@@ -1,12 +1,102 @@
 # Decision log
 
+## 2026-12-10 — Stream background music
+
+Chose: stream the long music track to avoid decoding the whole song at startup. Keep short sound effects decompressed for quick playback.
+AI: explained Streaming and compressed the MP3.
+Who: Ilay.
+
+## 2026-12-10 — Cloud saves and offline play
+
+Chose: keep progress locally and sync at checkpoints. The last successful cloud upload wins; merging maximum crystal balances could refund spent crystals. Keep caches separate per player.
+AI: implemented the service adapters; Ilay approved the plan.
+Who: Ilay.
+
+## 2026-12-10 — Android test builds
+
+Chose: API 28 and Mono for test builds on the older LG Q7.
+AI: shortened the wording.
+Who: Ilay.
+
+## 2026-12-05 — Distinct monster and projectile artwork
+
+Chose: green cyclops for E, purple bat demon for B, and amber rock demon for A. Use matching projectile colors to make enemies easier to recognize.
+AI: generated the approved artwork.
+Who: Ilay.
+
+## 2026-12-05 — Chord unlocks and combat sounds
+
+Chose: start with D/G; unlock E at 100 kills, B at 300, and A at 500. Reset each run. Unlocks add colors to the random enemy pool. Add hit and fireball sounds; leave guitar audio for later.
+AI: implemented the approved logic and sounds.
+Who: Ilay.
+
+## 2026-12-05 — Drop-D chord buttons
+
+Chose: D, E, G, A, B, replacing F with B. Make all buttons the same size for easier tapping.
+AI: updated the buttons and chord assignments.
+Who: Ilay.
+
+## 2026-12-05 — Simpler monster animation
+
+Chose: monsters use idle while moving and animate only their attacks. The player keeps running while blinking red after damage. Removing the old monster controller and unused walking sprites remains pending.
+AI: removed the walking behavior and changed player hit feedback.
+Who: Ilay.
+
+## 2026-12-05 — Faster spawning as speed increases
+
+Chose: shorten the maximum spawn interval using the same curve as movement speed, stopping at the minimum interval.
+AI: updated LevelManager.
+Who: Ilay.
+
+## 2026-12-05 — Double damage without protection
+
+Chose: label Rage as DOUBLE DAMAGE and enlarge the banner. Double attack damage for five seconds, but keep durability damage active.
+AI: updated the existing Rage logic and UI.
+Who: Ilay.
+
+## 2026-12-05 — Automatic Rage and continuous movement
+
+Chose: activate Rage automatically when full. Monsters keep moving while attacking, and projectile rotation comes from the prefab.
+AI: updated the existing scripts.
+Who: Ilay.
+
+## 2026-12-05 — Big monster fire attacks
+
+Chose: big monsters fire downward every few seconds. Base their projectile prefab on the player's attack and reuse the existing attack scripts.
+AI: implemented the attacks using the supplied fire sprite.
+Who: Ilay.
+
+## 2026-12-05 — Larger monsters and hit feedback
+
+Chose: base big monsters on the existing red/blue monsters, with wider hitboxes, more health and more damage. Add attack windup and red blinking when the player is hit.
+AI: implemented the supplied sprites and feedback.
+Who: Ilay.
+
+## 2026-12-05 — Pixel HUD and visible Rage
+
+Chose: square pixel buttons and progress bars. Show Rage with animated fire sprites and a draining bar, keeping the safe area and avoiding expensive lighting effects on the LG Q7.
+AI: implemented the UI and fire feedback.
+Who: Ilay.
+
+## 2026-12-05 — Encounters and Rage first
+
+Options: more monster colors / more varied encounters and Rage.
+Chose: start with random encounter patterns, stronger red/blue monsters, repair/Rage pickups and double damage. Leave rhythm timing, bosses and traps for later.
+AI: suggested the first pass; Ilay approved it.
+Who: Ilay.
+
+## 2026-12-05 — Running frames and lane slides
+
+Chose: alternate two running sprites and move between lanes in about 0.12 seconds instead of snapping. Keep the implementation simple, without an Animator controller.
+AI: implemented the animation and movement.
+Who: Ilay.
+
 ## 2026-11-28 — Target 30 FPS on Android
 
-Options: target 30 FPS / target 60 FPS.
-Chose: 30 FPS, as agreed during LG Q7 testing. A 33.33 ms frame budget is a more realistic target for this phone than the 16.67 ms needed for 60 FPS. Keep Android Optimized Frame Pacing disabled: the recorded gameplay improved from 50.073 ms (20.0 FPS) to 33.402 ms (29.9 FPS) after disabling it. This result applies to the LG Q7 and should be checked on other devices before release.
-Implementation: `Application.targetFrameRate = 30` in `HellRun/Assets/Scripts/Game/Crystals/RunCrystalCounter.cs`; `androidUseSwappy: 0` in `HellRun/ProjectSettings/ProjectSettings.asset`.
-AI: helped investigate the captures, ran the final phone recording, and drafted the measurements and wording. Ilay chose the target and disabled Optimized Frame Pacing.
-Who: Ilay Fridman.
+Options: 30 FPS / 60 FPS.
+Chose: 30 FPS for the LG Q7's 33.33 ms frame budget. Disabling Optimized Frame Pacing improved measured gameplay from 20.0 to 29.9 FPS.
+AI: helped profile and compare the results.
+Who: Ilay.
 
 Add an entry every time the team makes a real choice: a tool, a design, a trade-off.
 About 1–2 entries a week. Newest at the top. Write the reasoning yourselves; AI may fix the wording.

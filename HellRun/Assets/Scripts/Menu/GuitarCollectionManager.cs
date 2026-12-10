@@ -34,16 +34,18 @@ public class GuitarCollectionManager : MonoBehaviour
     }
 
 
-    public void UpgradeDamage(int guitarID)
+    public async void UpgradeDamage(int guitarID)
     {
-        MetaManager.BuyGuitarDamageUpgrade(guitarID);
+        bool bought = MetaManager.BuyGuitarDamageUpgrade(guitarID);
         SetCollectionDisplayData();
+        if (bought) await Services.Save.FlushAsync();
     }
 
-    public void UpgradeDurability(int guitarID)
+    public async void UpgradeDurability(int guitarID)
     {
-        MetaManager.BuyGuitarDurabilityUpgrade(guitarID);
+        bool bought = MetaManager.BuyGuitarDurabilityUpgrade(guitarID);
         SetCollectionDisplayData();
+        if (bought) await Services.Save.FlushAsync();
     }
 
     private void OnEnable()

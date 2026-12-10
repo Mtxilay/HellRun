@@ -15,6 +15,37 @@ public class LevelManager : MonoBehaviour
     public float maxSpeed = 6f;
 
     private float speedTimer;
+    private PlayerRage playerRage;
+    [SerializeField] private int eUnlockKills = 100;
+    [SerializeField] private int bUnlockKills = 300;
+    [SerializeField] private int aUnlockKills = 500;
+    [SerializeField] private AudioSource effectsSource;
+    [SerializeField] private AudioClip monsterHitSound;
+    [SerializeField] private AudioClip playerHitSound;
+    [SerializeField] private AudioClip fireballSound;
+    public event Action<ChordType> OnChordUnlocked;
+
+    public bool IsChordUnlocked(ChordType chord)
+    {
+        switch (chord)
+        {
+            case ChordType.D: case ChordType.G: return true;
+            case ChordType.E: return KillCount >= eUnlockKills;
+            case ChordType.B: return KillCount >= bUnlockKills;
+            case ChordType.A: return KillCount >= aUnlockKills;
+            default: return false;
+        }
+    }
+
+    private void PlaySound(AudioClip clip)
+    {
+        if (clip == null || effectsSource == null) return;
+        effectsSource.pitch = UnityEngine.Random.Range(0.9f, 1.1f);
+        effectsSource.PlayOneShot(clip);
+    }
+    public void PlayMonsterHitSound() => PlaySound(monsterHitSound);
+    public void PlayPlayerHitSound() => PlaySound(playerHitSound);
+    public void PlayFireballSound() => PlaySound(fireballSound);
 
     public event Action moveMosters;
 
@@ -26,6 +57,7 @@ public class LevelManager : MonoBehaviour
         groundMover = this.gameObject.GetComponentInChildren<GroundMover>();
         monsterGenerator = this.gameObject.GetComponentInChildren<MonsterGenerator>();
         screenFlow=FindObjectOfType<ScreenFlow>();
+        playerRage = GetComponentInChildren<PlayerRage>();
     }
 
     // Update is called once per frame
@@ -43,6 +75,8 @@ public class LevelManager : MonoBehaviour
         {
             speedTimer -= speedIncreaseInterval;
             currentSpeed = Mathf.Min(currentSpeed * speedGrowth, maxSpeed);
+            monsterGenerator.maxIntervalTime = Mathf.Max(monsterGenerator.minSpawnInterval,
+                monsterGenerator.maxIntervalTime / Mathf.Max(1f, speedGrowth));
         }
     }
 
@@ -58,6 +92,15 @@ public class LevelManager : MonoBehaviour
     public void EndRun()
     {
         screenFlow.CompleteLevel();
+    }
+
+    public void RegisterKill(bool matchedChord, float rewardMultiplier = 1)
+    {
+        KillCount++;
+        if (KillCount == eUnlockKills) OnChordUnlocked?.Invoke(ChordType.E);
+        if (KillCount == bUnlockKills) OnChordUnlocked?.Invoke(ChordType.B);
+        if (KillCount == aUnlockKills) OnChordUnlocked?.Invoke(ChordType.A);
+        playerRage?.AddRage((matchedChord ? 15 : 10) * rewardMultiplier);
     }
 
 

@@ -2,50 +2,31 @@ using UnityEngine;
 
 public class PlayerMove : MonoBehaviour
 {
-    private Transform playerTransform;
-    private int LeftMovement = -1;
-    private int RightMovement = 1;
+    [SerializeField, Min(0.1f)] private float laneWidth = 1;
+    [SerializeField, Min(0.01f)] private float laneChangeDuration = 0.12f;
+    private int currentLane = 1;
+    private float centerX;
 
-    private int currentLane= 1; // 0 = left, 1 = middle, 2 = right
-
-    enum MovementDirection
+    private void Awake()
     {
-        Left,
-        Right
-    }
-    void Start()
-    {
-       playerTransform = this.gameObject.GetComponent<Transform>(); 
+        centerX = transform.position.x;
     }
 
-    // Update is called once per frame
     public void OnSwipeLeft()
     {
-        if (currentLane > 0)
-        {
-            currentLane--;
-            UpdatePlayerPosition(MovementDirection.Left);
-        }
+        currentLane = Mathf.Max(0, currentLane - 1);
     }
 
     public void OnSwipeRight()
     {
-        if (currentLane < 2)
-        {
-            currentLane++;
-            UpdatePlayerPosition(MovementDirection.Right);
-        }
+        currentLane = Mathf.Min(2, currentLane + 1);
     }
 
-    private void UpdatePlayerPosition(MovementDirection direction)
+    private void Update()
     {
-        if(direction == MovementDirection.Left)
-        {
-            playerTransform.position =new Vector3(playerTransform.position.x + LeftMovement, playerTransform.position.y, playerTransform.position.z);
-        }
-        else if(direction == MovementDirection.Right)
-        {
-            playerTransform.position =new Vector3(playerTransform.position.x + RightMovement, playerTransform.position.y, playerTransform.position.z);
-        }
+        Vector3 position = transform.position;
+        float targetX = centerX + (currentLane - 1) * laneWidth;
+        position.x = Mathf.MoveTowards(position.x, targetX, laneWidth / laneChangeDuration * Time.deltaTime);
+        transform.position = position;
     }
 }

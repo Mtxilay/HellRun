@@ -24,6 +24,9 @@ public class PlayerGuitar : MonoBehaviour
 
     public void TakeDamage(float damage)
     {
+        if (CurrentDurability <= 0 || damage <= 0)
+            return;
+        GetComponentInParent<LevelManager>().PlayPlayerHitSound();
         CurrentDurability = Mathf.Max(0, CurrentDurability - damage);
         OnDurabilityDamage?.Invoke(CurrentDurability);
 
@@ -33,6 +36,10 @@ public class PlayerGuitar : MonoBehaviour
         }
     }
 
-
-
+    public void Repair(float amount)
+    {
+        if (CurrentDurability <= 0 || amount <= 0) return;
+        CurrentDurability = Mathf.Min(MaxDurability, CurrentDurability + amount);
+        OnDurabilityDamage?.Invoke(CurrentDurability);
+    }
 }

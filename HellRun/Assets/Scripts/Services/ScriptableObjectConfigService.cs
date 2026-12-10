@@ -1,11 +1,48 @@
+using System;
+using System.Threading.Tasks;
+using Unity.Services.RemoteConfig;
 using UnityEngine;
 
 public class ScriptableObjectConfigService : IConfigService
 {
     public EconomyConfig Economy { get; }
+    public string Status { get; private set; } = "Local economy defaults";
+    private struct UserAttributes { }
+    private struct AppAttributes { }
+    private bool acceptResults = true;
 
     public ScriptableObjectConfigService(EconomyConfig economy)
     {
-        Economy = economy;
+        Economy = UnityEngine.Object.Instantiate(economy);
+    }
+
+    public async Task LoadAsync()
+    {
+        if (!UgsService.IsOnline) return;
+        var fetch = FetchAsync();
+        if (await Task.WhenAny(fetch, Task.Delay(UgsService.TimeoutMilliseconds)) != fetch)
+            acceptResults = false;
+    }
+
+    private async Task FetchAsync()
+    {
+        try
+        {
+            var config = await RemoteConfigService.Instance.FetchConfigsAsync(new UserAttributes(), new AppAttributes());
+            if (!acceptResults) return;
+            if (config.origin == ConfigOrigin.Default) return;
+            int reward = config.GetInt("crystalsPerMonster", Economy.crystalsPerMonster);
+            int cost = config.GetInt("upgradeBaseCost", Economy.upgradeBaseCost);
+            float growth = config.GetFloat("upgradeGrowth", Economy.upgradeGrowth);
+            if (reward > 0) Economy.crystalsPerMonster = reward;
+            if (cost > 0) Economy.upgradeBaseCost = cost;
+            if (!float.IsNaN(growth) && !float.IsInfinity(growth) && growth >= 1) Economy.upgradeGrowth = growth;
+            Status = config.origin == ConfigOrigin.Remote ? "Remote economy loaded" : "Cached economy loaded";
+        }
+        catch (Exception e)
+        {
+            Status = "Local economy defaults";
+            Debug.LogWarning($"Remote Config unavailable: {e.Message}");
+        }
     }
 }

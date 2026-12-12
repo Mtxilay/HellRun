@@ -25,15 +25,15 @@ public static class MetaManager
 
     public static bool BuyGuitarDamageUpgrade(int guitarID)
     {
-        return BuyUpgrade(guitarID, $"Guitar{guitarID}DamageLevel");
+        return BuyUpgrade(guitarID, $"Guitar{guitarID}DamageLevel", "damage");
     }
 
     public static bool BuyGuitarDurabilityUpgrade(int guitarID)
     {
-        return BuyUpgrade(guitarID, $"Guitar{guitarID}DurabilityLevel");
+        return BuyUpgrade(guitarID, $"Guitar{guitarID}DurabilityLevel", "durability");
     }
 
-    private static bool BuyUpgrade(int guitarID, string levelKey)
+    private static bool BuyUpgrade(int guitarID, string levelKey, string upgradeType)
     {
         int level = Services.Save.GetInt(levelKey);
         if (guitarID <= 0 || level < 0 ||
@@ -48,6 +48,7 @@ public static class MetaManager
 
         Services.Save.SetInt("crystals", balance - cost);
         Services.Save.SetInt(levelKey, level + 1);
+        Services.Analytics?.UpgradeBought(guitarID, upgradeType, level + 1, cost, balance - cost);
         return true;
     }
 }

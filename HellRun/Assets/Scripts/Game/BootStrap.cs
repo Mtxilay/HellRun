@@ -14,6 +14,8 @@ public class BootStrap : MonoBehaviour
     {
         DontDestroyOnLoad(gameObject);
         Services.Settings = new SettingsService(new PlayerPrefsSaveService());
+        Services.Analytics = new UgsAnalytics();
+        Services.Analytics.SetConsent(Services.Settings.AnalyticsEnabled);
         Services.Save = new CloudSaveService(guitars.Where(g => g != null).Select(g => g.guitarID));
         var config = new ScriptableObjectConfigService(economyConfig);
         Services.Config = config;
@@ -24,6 +26,7 @@ public class BootStrap : MonoBehaviour
             if (loadingText != null) loadingText.text = "Loading save...";
             await Task.WhenAll(Services.Save.LoadAsync(), config.LoadAsync());
         }
+        Services.Analytics.ConfigAssigned(config.AssignmentId, config.RunSpeedGrowth);
         ready = true;
         SceneManager.LoadScene("Home");
     }

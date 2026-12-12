@@ -11,10 +11,12 @@ public class LevelManager : MonoBehaviour
     public int currentLevel = 0;
     public float currentSpeed = 3f;
     public float speedIncreaseInterval = 5f;
-    public float speedGrowth = 1.01f;
+    public float speedGrowth = 1.1f;
     public float maxSpeed = 6f;
 
     private float speedTimer;
+    private float runStartedAt;
+    private bool runEnded;
     private PlayerRage playerRage;
     [SerializeField] private int eUnlockKills = 100;
     [SerializeField] private int bUnlockKills = 300;
@@ -58,6 +60,12 @@ public class LevelManager : MonoBehaviour
         monsterGenerator = this.gameObject.GetComponentInChildren<MonsterGenerator>();
         screenFlow=FindObjectOfType<ScreenFlow>();
         playerRage = GetComponentInChildren<PlayerRage>();
+        speedGrowth = Services.Config.RunSpeedGrowth;
+        runStartedAt = Time.time;
+        int guitarId = GetComponentInChildren<PlayerGuitar>().GuitarID;
+        Services.Analytics?.RunStarted(guitarId,
+            Services.Save.GetInt($"Guitar{guitarId}DamageLevel"),
+            Services.Save.GetInt($"Guitar{guitarId}DurabilityLevel"));
     }
 
     // Update is called once per frame
@@ -91,7 +99,17 @@ public class LevelManager : MonoBehaviour
 
     public void EndRun()
     {
+        if (!RecordRunEnd("death")) return;
         screenFlow.CompleteLevel();
+    }
+
+    public bool RecordRunEnd(string reason)
+    {
+        if (runEnded) return false;
+        runEnded = true;
+        Services.Analytics?.RunEnded(Mathf.FloorToInt(Time.time - runStartedAt),
+            KillCount, CrystalPickup.CollectedThisRun, reason);
+        return true;
     }
 
     public void RegisterKill(bool matchedChord, float rewardMultiplier = 1)

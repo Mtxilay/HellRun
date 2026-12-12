@@ -22,6 +22,47 @@ A fast paced rouge like endless runner where the player tries to escape hell usi
 
 <img width="716" height="522" alt="HellRunArch141126" src="https://github.com/user-attachments/assets/22596c35-35dd-4389-a54d-5f3829ea419d" />
 
+## Milestone 7: analytics and difficulty override
+
+Branch: `milestone-7`. Due: 2026-12-17 at 23:59. Runtime and Dashboard testing use **development**.
+
+[EVENTS.md](EVENTS.md) defines the five custom events, typed parameters, questions and funnel. The code adds three plain C# files in `Assets/Scripts/Services`: `IAnalyticsService`, `UgsAnalytics`, and `AnalyticsEvents`. Gameplay and menu scripts call only `Services.Analytics`; SDK calls remain inside the adapter. Events run at state changes and successful transactions, never in `Update()` or on every crystal pickup.
+
+### Sharing consent
+
+The existing Home Settings Share Data control is wired through `SettingsMenu`. Sharing defaults to **off** and the choice is saved locally as `analyticsEnabled`, separate from cloud progress. Bootstrap restores `AnalyticsIntent` before initializing UGS. Opting in records the current config assignment; opting out stops further recording through the SDK. It does not request deletion of previously collected data. The Level settings panel does not yet contain the user-added Home checkbox.
+
+### Difficulty test
+
+Remote Config now includes `runSpeedGrowth` (**Float**, default `1.1`). `LevelManager` uses the fetched value for movement growth and shorter maximum spawn intervals, keeping the existing speed cap and minimum spawn interval. Offline/default config uses `1.1`. Every custom event includes the applied `assignment_id` and `run_speed_growth`.
+
+The development Game Override **Lessen Difficulty** targets all players with 50% rollout and sets `runSpeedGrowth` to `1.05`. Statistical A/B testing is off for this class exercise. Ilay created and enabled it. The hypothesis, goal and guard are recorded in [DECISIONS.md](DECISIONS.md). Team test traffic proves the configuration flow, not statistical significance.
+
+`run_ended` includes `end_reason = death` or `quit_to_menu`. One shared ending guard prevents death followed by Home navigation from sending two events. The existing reward policy still credits run crystals only on death. Custom app-close/kill tracking was deliberately dropped: normal session closure uses the SDK's standard `gameEnded`, and abrupt termination can appear as a funnel drop-off. No run checkpoints or app-kill recovery are added.
+
+### Verification and evidence
+
+Verified in the Editor on 2026-12-12:
+
+- 35 isolated assertions: all five event schemas and parameter types (including String `end_reason`), sharing preference persistence, successful purchase values, and no events for rejected purchases.
+- 30 Play-mode assertions: easier config applied to movement/spawning, existing limits preserved, death/menu endings captured once with their reasons, paused time excluded, death crystals saved, no crystal award on menu exit, Home-only navigation ignored, and shop/purchase hooks working. In-memory test saves preserved the real player's progress.
+- Real pointer clicks switched Share Data on and off, persisted the choice and changed the SDK consent state. The checkbox is within the tested portrait safe area, has visible on/off states, and the settings menu resumes correctly.
+- Live development fetch first returned the `1.1` control default, then returned `1.05` with an assignment ID after the override was enabled. The default key was deployed with the Unity UGS CLI. Editor consent/audio preferences and temporary background-play settings were restored after testing.
+- Compilation succeeds. The final fresh Play session reports zero console errors; the pre-existing obsolete object-search warning remains.
+
+Dashboard verification on 2026-12-12:
+
+1. All five matching custom event definitions are enabled in Analytics > Event Manager, in **development**. The original `run_started` definition was copied from production; its production definition is preserved.
+2. The **1.05** override is enabled. Ilay's received events contain `run_speed_growth = 1.04999995231628` (the floating-point representation of `1.05`) and a populated `assignment_id`, confirming that the override reached the game.
+3. The Event Browser screenshot below shows all five custom event names arriving: `config_assigned`, `run_started`, `run_ended`, `shop_opened`, and `upgrade_bought`. Ilay inspected the event data and confirmed the parameters are present. The shared `run_ended` payload correctly reports `end_reason = quit_to_menu`; the matching `run_started` includes guitar 1, damage level 2 and durability level 0. The screenshot also shows the SDK's standard `gameEnded`.
+4. The funnel screenshot shows **one user completing all four steps**, with **100% completion** and no recorded drop-offs. It counts players converting across runs, not a purchase required after every run. This verifies the funnel works; one test user does not establish player behavior or a difficulty improvement.
+
+The Event Browser and funnel evidence are included below. Android and additional-identity checks have not been performed for Milestone 7.
+
+![Milestone 7 Event Browser showing all five custom events](recordings/Milestone7/event-browser.png)
+
+![Milestone 7 funnel showing one user completing all four steps](recordings/Milestone7/funnel.png)
+
 ## Milestone 6: backend and data flow v2
 
 Unity Gaming Services project: `HellRun` (`ef97acae-30af-4644-bcdf-91acfddd07be`). All runtime service calls use the `development` environment.

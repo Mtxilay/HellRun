@@ -1,5 +1,23 @@
 # Decision log
 
+## 2026-12-12 — Keep run endings simple
+
+Chose: record death and returning Home with `end_reason`. Use Unity's standard `gameEnded` for normal session closure; skip custom app-kill tracking and recovery for this milestone.
+AI: explained the mobile quit-callback limitation; Ilay chose the smaller scope.
+Who: Ilay.
+
+## 2026-12-12 — Measure easier run growth
+
+Chose: test `runSpeedGrowth` 1.1 versus 1.05 through the 50% development Game Override "Lessen Difficulty". The same value controls movement acceleration and shorter spawn intervals. Watch average kills per run, split by end reason; guard against average death-run survival falling more than 20%. Observe for seven days without claiming significance from team tests.
+AI: suggested the event plan and implementation; Ilay chose the easier value and added the sharing toggle.
+Who: Ilay.
+
+## 2026-12-12 — Analytics through one service
+
+Chose: five custom events through `IAnalyticsService`: run start/end, shop opened, upgrade bought and config assigned. Run end already includes earned crystals. Sharing is off by default, saved locally, and controlled by the existing Checkmark.
+AI: implemented the approved service wrapper and event hooks.
+Who: Ilay.
+
 ## 2026-12-10 — Stream background music
 
 Chose: stream the long music track to avoid decoding the whole song at startup. Keep short sound effects decompressed for quick playback.

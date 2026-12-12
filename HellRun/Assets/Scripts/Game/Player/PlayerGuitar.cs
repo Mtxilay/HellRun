@@ -11,6 +11,7 @@ public class PlayerGuitar : MonoBehaviour
     public float MaxDurability { get; private set; }
 
     public float Damage;
+    public int GuitarID => equippedGuitar.guitarID;
 
     private float guitarDamageLevel => Services.Save.GetInt($"Guitar{equippedGuitar.guitarID}DamageLevel");
 

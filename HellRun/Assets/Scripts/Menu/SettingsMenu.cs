@@ -30,6 +30,7 @@ public class SettingsMenu : MonoBehaviour
     [SerializeField] private Button resumeButton;
     [SerializeField] private Button backButton;
     [SerializeField] private RectTransform mixPanel;
+    [SerializeField] private Toggle analyticsToggle;
 
     private ISettingsService settings;
     private float previousTimeScale;
@@ -40,6 +41,11 @@ public class SettingsMenu : MonoBehaviour
     private void Start()
     {
         settings = Services.Settings ?? new SettingsService(new PlayerPrefsSaveService());
+        if (analyticsToggle != null)
+        {
+            analyticsToggle.SetIsOnWithoutNotify(settings.AnalyticsEnabled);
+            analyticsToggle.onValueChanged.AddListener(SetAnalyticsConsent);
+        }
         musicSlider.SetValueWithoutNotify(settings.MusicVolume);
         sfxSlider.SetValueWithoutNotify(settings.SfxVolume);
         SetMusicVolume(musicSlider.value);
@@ -56,6 +62,12 @@ public class SettingsMenu : MonoBehaviour
     {
         if (musicSource != null) musicSource.volume = Mathf.Clamp01(volume);
         musicValue.text = $"{Mathf.RoundToInt(volume * 100)}%";
+    }
+
+    public void SetAnalyticsConsent(bool enabled)
+    {
+        settings.AnalyticsEnabled = enabled;
+        Services.Analytics?.SetConsent(enabled);
     }
 
     public void SetSfxVolume(float volume)
@@ -193,6 +205,7 @@ public class SettingsMenu : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (analyticsToggle != null) analyticsToggle.onValueChanged.RemoveListener(SetAnalyticsConsent);
         if (musicSlider != null) musicSlider.onValueChanged.RemoveListener(SetMusicVolume);
         if (sfxSlider != null) sfxSlider.onValueChanged.RemoveListener(SetSfxVolume);
         if (createAccountButton != null) createAccountButton.onClick.RemoveListener(CreateAccount);

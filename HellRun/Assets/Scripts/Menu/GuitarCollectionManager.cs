@@ -50,6 +50,7 @@ public class GuitarCollectionManager : MonoBehaviour
 
     private void OnEnable()
     {
+        Services.Analytics?.ShopOpened("home");
         if (guitarCards.Count > 0)
             SetCollectionDisplayData();
     }

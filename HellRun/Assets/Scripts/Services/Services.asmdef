@@ -6,6 +6,7 @@
         "Unity.Services.Authentication",
         "Unity.Services.CloudSave",
         "Unity.Services.CloudSave.Internal",
-        "Unity.Services.RemoteConfig"
+        "Unity.Services.RemoteConfig",
+        "Unity.Services.Analytics"
     ]
 }

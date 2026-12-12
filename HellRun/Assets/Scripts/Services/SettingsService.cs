@@ -15,6 +15,12 @@ public class SettingsService : ISettingsService
         set => save.SetInt("vibrationOn", value ? 1 : 0);
     }
 
+    public bool AnalyticsEnabled
+    {
+        get => save.GetInt("analyticsEnabled") != 0;
+        set => save.SetInt("analyticsEnabled", value ? 1 : 0);
+    }
+
     public float MusicVolume
     {
         get => Mathf.Clamp01(save.GetInt("musicVolume", 166) / 1000f);

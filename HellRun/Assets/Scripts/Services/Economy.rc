@@ -3,9 +3,11 @@
   "entries": {
     "crystalsPerMonster": 5,
     "upgradeBaseCost": 100,
-    "upgradeGrowth": 1.35
+    "upgradeGrowth": 1.35,
+    "runSpeedGrowth": 1.1
   },
   "types": {
-    "upgradeGrowth": "FLOAT"
+    "upgradeGrowth": "FLOAT",
+    "runSpeedGrowth": "FLOAT"
   }
 }

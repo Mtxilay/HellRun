@@ -6,6 +6,8 @@ using UnityEngine;
 public class ScriptableObjectConfigService : IConfigService
 {
     public EconomyConfig Economy { get; }
+    public float RunSpeedGrowth { get; private set; } = 1.1f;
+    public string AssignmentId { get; private set; } = "local";
     public string Status { get; private set; } = "Local economy defaults";
     private struct UserAttributes { }
     private struct AppAttributes { }
@@ -34,9 +36,13 @@ public class ScriptableObjectConfigService : IConfigService
             int reward = config.GetInt("crystalsPerMonster", Economy.crystalsPerMonster);
             int cost = config.GetInt("upgradeBaseCost", Economy.upgradeBaseCost);
             float growth = config.GetFloat("upgradeGrowth", Economy.upgradeGrowth);
+            float speedGrowth = config.GetFloat("runSpeedGrowth", RunSpeedGrowth);
             if (reward > 0) Economy.crystalsPerMonster = reward;
             if (cost > 0) Economy.upgradeBaseCost = cost;
             if (!float.IsNaN(growth) && !float.IsInfinity(growth) && growth >= 1) Economy.upgradeGrowth = growth;
+            if (!float.IsNaN(speedGrowth) && !float.IsInfinity(speedGrowth) && speedGrowth >= 1)
+                RunSpeedGrowth = speedGrowth;
+            AssignmentId = string.IsNullOrEmpty(config.assignmentId) ? "local" : config.assignmentId;
             Status = config.origin == ConfigOrigin.Remote ? "Remote economy loaded" : "Cached economy loaded";
         }
         catch (Exception e)

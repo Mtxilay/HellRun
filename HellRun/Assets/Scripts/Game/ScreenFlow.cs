@@ -26,6 +26,7 @@ public class ScreenFlow : MonoBehaviour
 
         public void LoadHome()
     {
+        FindAnyObjectByType<LevelManager>()?.RecordRunEnd("quit_to_menu");
         SceneManager.LoadScene("Home");
     }
 }

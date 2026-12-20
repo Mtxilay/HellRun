@@ -13,11 +13,6 @@ public class ScreenFlow : MonoBehaviour
 
     public async void CompleteLevel()
     {
-        if (Services.Settings.VibrationOn)
-        {
-            Handheld.Vibrate();
-            Debug.Log("Vibration triggered on level completion.");
-        }
         var upload = Services.Save.FlushAsync();
         LoadHome();
         await upload;
@@ -27,6 +22,7 @@ public class ScreenFlow : MonoBehaviour
         public void LoadHome()
     {
         FindAnyObjectByType<LevelManager>()?.RecordRunEnd("quit_to_menu");
+        FindAnyObjectByType<RunCrystalCounter>()?.DiscardRun();
         SceneManager.LoadScene("Home");
     }
 }

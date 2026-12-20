@@ -6,6 +6,9 @@ public interface ISaveService
     void SetInt(string key, int value);
     Task LoadAsync();
     Task FlushAsync();
+    void SaveNow();
+    void SaveRunCrystals(int crystals);
+    void CompleteRun(bool awardCrystals);
 }
 
 

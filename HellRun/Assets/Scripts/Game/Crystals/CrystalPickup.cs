@@ -30,6 +30,7 @@ public class CrystalPickup : MonoBehaviour
         collected = true;
         CollectedThisRun += crystalValue;
         OnCrystalsCollected?.Invoke(CollectedThisRun);
+        Services.Haptics?.Play(Haptic.Collect);
         Destroy(gameObject);
     }
 }

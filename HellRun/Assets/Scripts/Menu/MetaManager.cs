@@ -49,6 +49,7 @@ public static class MetaManager
         Services.Save.SetInt("crystals", balance - cost);
         Services.Save.SetInt(levelKey, level + 1);
         Services.Analytics?.UpgradeBought(guitarID, upgradeType, level + 1, cost, balance - cost);
+        Services.Haptics?.Play(Haptic.Upgrade);
         return true;
     }
 }

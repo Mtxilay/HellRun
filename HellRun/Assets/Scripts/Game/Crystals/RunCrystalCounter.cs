@@ -12,6 +12,7 @@ public class RunCrystalCounter : MonoBehaviour
         counterText = GetComponent<TextMeshProUGUI>();
         Application.targetFrameRate = 30;
         CrystalPickup.ResetRun();
+        Services.Save.SaveRunCrystals(0);
         counterText.text = "0";
 
         CrystalPickup.OnCrystalsCollected += UpdateCounter;
@@ -30,8 +31,20 @@ public class RunCrystalCounter : MonoBehaviour
             return;
 
         saved = true;
-        int balance = Services.Save.GetInt("crystals");
-        Services.Save.SetInt("crystals", balance + CrystalPickup.CollectedThisRun);
+        Services.Save.SaveRunCrystals(CrystalPickup.CollectedThisRun);
+        Services.Save.CompleteRun(true);
+    }
+
+    public void SaveCheckpoint()
+    {
+        if (!saved) Services.Save.SaveRunCrystals(CrystalPickup.CollectedThisRun);
+    }
+
+    public void DiscardRun()
+    {
+        if (saved) return;
+        saved = true;
+        Services.Save.CompleteRun(false);
     }
 
     private void OnDestroy()

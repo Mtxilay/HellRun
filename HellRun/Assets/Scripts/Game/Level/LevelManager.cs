@@ -115,9 +115,13 @@ public class LevelManager : MonoBehaviour
     public void RegisterKill(bool matchedChord, float rewardMultiplier = 1)
     {
         KillCount++;
-        if (KillCount == eUnlockKills) OnChordUnlocked?.Invoke(ChordType.E);
-        if (KillCount == bUnlockKills) OnChordUnlocked?.Invoke(ChordType.B);
-        if (KillCount == aUnlockKills) OnChordUnlocked?.Invoke(ChordType.A);
+        if (KillCount == eUnlockKills || KillCount == bUnlockKills || KillCount == aUnlockKills)
+        {
+            ChordType chord = KillCount == eUnlockKills ? ChordType.E
+                : KillCount == bUnlockKills ? ChordType.B : ChordType.A;
+            OnChordUnlocked?.Invoke(chord);
+            Services.Haptics?.Play(Haptic.Unlock);
+        }
         playerRage?.AddRage((matchedChord ? 15 : 10) * rewardMultiplier);
     }
 

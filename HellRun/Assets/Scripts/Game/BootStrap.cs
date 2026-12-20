@@ -9,11 +9,18 @@ public class BootStrap : MonoBehaviour
     [SerializeField] private GuitarData[] guitars = System.Array.Empty<GuitarData>();
     [SerializeField] private TMPro.TMP_Text loadingText;
     private bool ready;
+    private bool backgrounded;
 
     private async void Start()
     {
         DontDestroyOnLoad(gameObject);
         Services.Settings = new SettingsService(new PlayerPrefsSaveService());
+#if UNITY_ANDROID && !UNITY_EDITOR
+        Services.Haptics = new AndroidHaptics();
+#else
+        Services.Haptics = new LogHaptics();
+#endif
+        Services.Notifications = new AndroidNotificationService();
         Services.Analytics = new UgsAnalytics();
         Services.Analytics.SetConsent(Services.Settings.AnalyticsEnabled);
         Services.Save = new CloudSaveService(guitars.Where(g => g != null).Select(g => g.guitarID));
@@ -33,6 +40,35 @@ public class BootStrap : MonoBehaviour
 
     private async void OnApplicationFocus(bool focused)
     {
-        if (focused && ready) await Services.Save.LoadAsync();
+        if (!ready) return;
+        if (!focused) SaveCheckpoint();
+        else
+        {
+            Services.Notifications.CancelReminder();
+            await Services.Save.LoadAsync();
+        }
+    }
+
+    private void OnApplicationPause(bool paused)
+    {
+        if (!ready) return;
+        if (paused)
+        {
+            SaveCheckpoint();
+            if (!backgrounded) Services.Notifications.ScheduleReminder();
+        }
+        else Services.Notifications.CancelReminder();
+        backgrounded = paused;
+    }
+
+    private void SaveCheckpoint()
+    {
+        FindAnyObjectByType<RunCrystalCounter>()?.SaveCheckpoint();
+        Services.Save.SaveNow();
+    }
+
+    private void OnDestroy()
+    {
+        if (Services.Haptics is System.IDisposable disposable) disposable.Dispose();
     }
 }

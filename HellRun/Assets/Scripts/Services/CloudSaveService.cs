@@ -16,6 +16,8 @@ public class CloudSaveService : ISaveService
     private bool needsCloudLoad = true;
     private int revision;
     private Task syncing;
+    private int runCrystals;
+    private bool runInProgress;
 
     [Serializable]
     private class Entry
@@ -30,6 +32,8 @@ public class CloudSaveService : ISaveService
         public bool dirty;
         public bool needsCloudLoad = true;
         public List<Entry> entries = new List<Entry>();
+        public int runCrystals;
+        public bool runInProgress;
     }
 
     public bool IsSyncing => syncing != null && !syncing.IsCompleted;
@@ -42,15 +46,19 @@ public class CloudSaveService : ISaveService
     {
         owner = PlayerPrefs.GetString(OwnerKey, "local");
         ReadCache();
-        if (PlayerPrefs.GetInt(MigrationKey) != 0) return;
-        foreach (var key in new[] { "crystals", "CurrentGuitarID" }.Concat(guitarIds.SelectMany(id => new[]
+        if (PlayerPrefs.GetInt(MigrationKey) == 0)
         {
-            $"Guitar{id}DamageLevel", $"Guitar{id}DurabilityLevel", $"Guitar{id}LockState"
-        })))
-            if (PlayerPrefs.HasKey(key)) values[key] = PlayerPrefs.GetInt(key);
-        dirty = values.Count > 0;
-        PlayerPrefs.SetInt(MigrationKey, 1);
-        StoreCache();
+            foreach (var key in new[] { "crystals", "CurrentGuitarID" }.Concat(guitarIds.SelectMany(id => new[]
+            {
+                $"Guitar{id}DamageLevel", $"Guitar{id}DurabilityLevel", $"Guitar{id}LockState"
+            })))
+                if (PlayerPrefs.HasKey(key)) values[key] = PlayerPrefs.GetInt(key);
+            dirty = values.Count > 0;
+            PlayerPrefs.SetInt(MigrationKey, 1);
+            StoreCache();
+        }
+        // A checkpoint left by the previous process represents a killed run.
+        if (runInProgress) CompleteRun(true);
     }
 
     public int GetInt(string key, int fallback = 0) => values.TryGetValue(key, out int value) ? value : fallback;
@@ -67,6 +75,31 @@ public class CloudSaveService : ISaveService
 
     public Task LoadAsync() => SyncAsync(true);
     public Task FlushAsync() => SyncAsync(false);
+
+    public void SaveNow() => StoreCache();
+
+    public void SaveRunCrystals(int crystals)
+    {
+        runCrystals = Mathf.Max(0, crystals);
+        runInProgress = true;
+        StoreCache();
+    }
+
+    public void CompleteRun(bool awardCrystals)
+    {
+        if (!runInProgress) return;
+        if (awardCrystals) PlayerPrefs.SetInt("HellRun.ReminderOfferPending", 1);
+        if (awardCrystals && runCrystals > 0)
+        {
+            values["crystals"] = GetInt("crystals") + runCrystals;
+            revision++;
+            dirty = true;
+        }
+        runCrystals = 0;
+        runInProgress = false;
+        // Award and checkpoint removal share one local snapshot, preventing a second award.
+        StoreCache();
+    }
 
     private async Task SyncAsync(bool load)
     {
@@ -96,7 +129,7 @@ public class CloudSaveService : ISaveService
                 var result = await Cloud.Instance.Data.Player.LoadAsync(new HashSet<string> { "progress" });
                 if (owner != player || UgsService.PlayerId != player) return;
                 // A slow cloud load must not erase progress made while the player was offline.
-                if ((needsCloudLoad || beforeLoad == revision) && result.TryGetValue("progress", out var item))
+                if (!dirty && beforeLoad == revision && result.TryGetValue("progress", out var item))
                 {
                     var restored = item.Value.GetAs<Dictionary<string, int>>();
                     if (restored == null || restored.Values.Any(v => v < 0))
@@ -146,6 +179,8 @@ public class CloudSaveService : ISaveService
 
     private void ReadCache()
     {
+        runCrystals = 0;
+        runInProgress = false;
         values = new Dictionary<string, int>();
         dirty = false;
         needsCloudLoad = true;
@@ -156,6 +191,8 @@ public class CloudSaveService : ISaveService
         values = cache.entries.ToDictionary(e => e.key, e => e.value);
         dirty = cache.dirty;
         needsCloudLoad = cache.needsCloudLoad;
+        runCrystals = Mathf.Max(0, cache.runCrystals);
+        runInProgress = cache.runInProgress;
     }
 
     private void StoreCache()
@@ -164,6 +201,8 @@ public class CloudSaveService : ISaveService
         {
             dirty = dirty,
             needsCloudLoad = needsCloudLoad,
+            runCrystals = runCrystals,
+            runInProgress = runInProgress,
             entries = values.Select(p => new Entry
             {
                 key = p.Key,

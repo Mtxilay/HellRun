@@ -22,6 +22,45 @@ A fast paced rouge like endless runner where the player tries to escape hell usi
 
 <img width="716" height="522" alt="HellRunArch141126" src="https://github.com/user-attachments/assets/22596c35-35dd-4389-a54d-5f3829ea419d" />
 
+## Milestone 8: when the phone interrupts
+
+Branch: `milestone-8`. Due: 2026-12-31 at 23:59.
+
+### Saving and returning
+
+Bootstrap saves locally on `OnApplicationFocus(false)` and `OnApplicationPause(true)`. Run crystals remain a local checkpoint until death; they are not uploaded as an unfinished run. If the process was killed, startup treats that checkpoint as death, awards its crystals once and opens Home. Awarding and clearing the checkpoint share one local save snapshot, preventing a second award after another restart. Cloud sync follows in the foreground. A menu exit still discards unawarded run crystals.
+
+An interruption during Level opens its existing Settings/pause screen and stops game time. Returning does not resume automatically: the player presses Resume. Movement, spawning, rage and attack timers use Unity game time (`Time.deltaTime`, `Time.time` or scaled waits), rather than a wall-clock countdown.
+
+### Reminder and haptics
+
+Mobile Notifications 2.5.0 registers a `reminders` channel at startup without requesting permission. After the first completed run, Home asks **Want a reminder?**. Only **Yes, remind me** invokes Android's permission request. **Not now** dismisses it without a system request. Reminders default off; the Settings button can turn them off or open the question again.
+
+The notification photo was captured using the temporary 10-second test mode. `AndroidNotificationService.TestReminder` is now **false** in source, restoring the normal rule below. Rebuild and install to apply that restored timing to the phone; the earlier test APK still uses its compiled test setting.
+
+Leaving schedules one notification, 24 hours later, within 09:00–22:00 local time: **Ready for another run? / Your guitar is waiting in Hell.** A fixed notification ID replaces an earlier reminder, and return/startup cancels it. Scheduling is inexact; no exact-alarm or battery-optimization exception is requested. The package processes the existing guitar icon into its white small-icon resource.
+
+`IHapticsService` routes crystal collection, a successful upgrade and a chord unlock to `AndroidHaptics`. Android calls `VibrationEffect` and `Vibrator.vibrate` through JNI; API 29+ uses predefined effects and API 26–28 uses short pulses/waveforms. `LogHaptics` supports Editor checks. The saved Vibration toggle is available inside Home and Level Settings and suppresses all three moments.
+
+### Verification and required phone evidence
+
+- 17 isolated assertions passed for checkpoint recovery, single awards, owner isolation, menu exits and awake-hour boundaries.
+- 27 Play-mode assertions passed for interruption saves, pause/Resume, duplicate callbacks, three haptic hooks and the Yes/Not now reminder flow. Tests used in-memory saves and restored the original preferences/services.
+- Portrait settings and the reminder question were visually checked; font sizes, checkbox styling and question size were adjusted using the existing theme.
+- Home and Level Settings show the app version and the first eight characters of Unity's per-build GUID below the player ID. Compare that label when installing APKs to distinguish an older build; the Editor is labelled EDITOR.
+- The latest Android Development test build succeeded on 2026-12-20 with 0 errors (13 warnings), labelled `V1.0 | BUILD 04A6801C`. APK: `HellRun/Builds/Milestone8/HellRun.apk` (about 85 MiB; ignored by Git). This test APK predates resetting `TestReminder` to false; the final normal-timing APK needs rebuilding.
+- [PERMISSIONS.md](PERMISSIONS.md) documents all five permissions and their owners, using the saved [final merged manifest](recordings/Milestone8/AndroidManifest.xml) and the build's merger report.
+- Ilay supplied the real-phone recovery recording and notification photo on 2026-12-20. The recording shows the starting Home balance, crystals collected during a run, removal from Recent Apps, relaunch and the increased Home balance. The notification photo shows HellRun's **Ready for another run? / Your guitar is waiting in Hell.** reminder.
+
+### Phone evidence
+
+- [Crystal recovery video — 2x speed, 28.8 seconds](recordings/Milestone8/crystal-recovery-2x.mp4). The complete recording is retimed, without cutting out the kill/relaunch sequence. Original source: `IMG_0130.MOV` (57.62 seconds).
+- Notification photo, converted from `IMG_0129.HEIC` to JPEG for viewing in README; the full photo is preserved as requested:
+
+<img src="recordings/Milestone8/notification.jpg" width="480" alt="HellRun return reminder displayed on the Android phone" />
+
+The notification permission dialog is available on Android 13+; older phones can show reminders after the game's own opt-in without that system dialog. The photo confirms delivery with the short test delay. The three native vibration effects and the Vibration toggle still need phone confirmation; their strength cannot be verified from this recording.
+
 ## Milestone 7: analytics and difficulty override
 
 Branch: `milestone-7`. Due: 2026-12-17 at 23:59. Runtime and Dashboard testing use **development**.

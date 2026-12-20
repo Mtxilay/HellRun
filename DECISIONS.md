@@ -1,5 +1,11 @@
 # Decision log
 
+## 2026-12-18 — Phone interruptions and reminders
+
+Chose: a killed run counts as death. Save collected crystals locally on focus loss and pause; a fresh launch awards the saved total once and returns Home. A surviving session returns paused. Ask "Want a reminder?" after the first completed run, then request Android permission only after Yes. Schedule one reminder 24 hours after leaving, within 09:00–22:00: "Ready for another run? Your guitar is waiting in Hell." Cancel on return; no repeating reminders. Settings can disable reminders and vibration.
+AI: implemented the lifecycle checkpoints and native services; Ilay chose the killed-run reward rule.
+Who: Ilay.
+
 ## 2026-12-12 — Keep run endings simple
 
 Chose: record death and returning Home with `end_reason`. Use Unity's standard `gameEnded` for normal session closure; skip custom app-kill tracking and recovery for this milestone.

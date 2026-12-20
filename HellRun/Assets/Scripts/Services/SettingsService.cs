@@ -21,6 +21,18 @@ public class SettingsService : ISettingsService
         set => save.SetInt("analyticsEnabled", value ? 1 : 0);
     }
 
+    public bool RemindersOn
+    {
+        get => save.GetInt("remindersOn") != 0;
+        set => save.SetInt("remindersOn", value ? 1 : 0);
+    }
+
+    public bool ReminderPromptShown
+    {
+        get => save.GetInt("reminderPromptShown") != 0;
+        set => save.SetInt("reminderPromptShown", value ? 1 : 0);
+    }
+
     public float MusicVolume
     {
         get => Mathf.Clamp01(save.GetInt("musicVolume", 166) / 1000f);

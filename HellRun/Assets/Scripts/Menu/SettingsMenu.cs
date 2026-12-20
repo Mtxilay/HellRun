@@ -20,6 +20,7 @@ public class SettingsMenu : MonoBehaviour
     [SerializeField] private SwipeDetector playerInput;
     [SerializeField] private ScreenFlow screenFlow;
     [SerializeField] private TMP_Text playerIdText;
+    [SerializeField] private TMP_Text versionText;
     [SerializeField] private TMP_Text syncStatusText;
     [SerializeField] private GameObject accountForm;
     [SerializeField] private GameObject accountHint;
@@ -31,12 +32,19 @@ public class SettingsMenu : MonoBehaviour
     [SerializeField] private Button backButton;
     [SerializeField] private RectTransform mixPanel;
     [SerializeField] private Toggle analyticsToggle;
+    [SerializeField] private Button remindersButton;
+    [SerializeField] private TMP_Text remindersLabel;
+    [SerializeField] private GameObject reminderQuestion;
+    [SerializeField] private Button reminderYesButton;
+    [SerializeField] private Button reminderNoButton;
 
     private ISettingsService settings;
     private float previousTimeScale;
     private bool inputWasEnabled;
     private bool isOpen;
     private bool accountBusy;
+    private bool askingReminderPermission;
+    private bool reminderOpenedFromSettings;
 
     private void Start()
     {
@@ -56,6 +64,13 @@ public class SettingsMenu : MonoBehaviour
         signInButton.onClick.AddListener(SignIn);
         resumeButton.onClick.AddListener(Close);
         backButton.onClick.AddListener(BackToMenu);
+        if (remindersButton != null) remindersButton.onClick.AddListener(ToggleReminders);
+        if (reminderYesButton != null) reminderYesButton.onClick.AddListener(AcceptReminder);
+        if (reminderNoButton != null) reminderNoButton.onClick.AddListener(DeclineReminder);
+        RefreshReminderLabel();
+        if (SceneManager.GetActiveScene().name == "Home" &&
+            PlayerPrefs.GetInt("HellRun.ReminderOfferPending") != 0 && !settings.ReminderPromptShown)
+            ShowReminderQuestion();
     }
 
     public void SetMusicVolume(float volume)
@@ -89,9 +104,11 @@ public class SettingsMenu : MonoBehaviour
         }
         panel.SetActive(true);
         bool home = SceneManager.GetActiveScene().name == "Home";
-        playerIdText.rectTransform.anchoredPosition = new Vector2(0, home ? -1335 : -840);
-        syncStatusText.rectTransform.anchoredPosition = new Vector2(0, home ? -1235 : -925);
-        mixPanel.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, home ? 1900 : 1360);
+        playerIdText.rectTransform.anchoredPosition = new Vector2(0, home ? -1900 : -1460);
+        syncStatusText.rectTransform.anchoredPosition = new Vector2(0, home ? -1810 : -1380);
+        if (versionText != null)
+            versionText.rectTransform.anchoredPosition = new Vector2(0, home ? -1960 : -1510);
+        mixPanel.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, home ? 2300 : 1850);
         Canvas.ForceUpdateCanvases();
         Vector2 available = ((RectTransform)panel.transform).rect.size;
         float scale = Mathf.Min(available.x * 0.9f / mixPanel.rect.width, available.y * 0.94f / mixPanel.rect.height);
@@ -103,18 +120,115 @@ public class SettingsMenu : MonoBehaviour
 
     public void Close()
     {
-        if (!isOpen || accountBusy) return;
-        settings.MusicVolume = musicSlider.value;
-        settings.SfxVolume = sfxSlider.value;
+        if (!isOpen || accountBusy || askingReminderPermission) return;
+        SavePreferences();
         panel.SetActive(false);
         Resume();
     }
 
     public void BackToMenu()
     {
-        if (accountBusy) return;
+        if (accountBusy || askingReminderPermission) return;
         Close();
         screenFlow.LoadHome();
+    }
+
+    private void SavePreferences()
+    {
+        if (settings == null) return;
+        settings.MusicVolume = musicSlider.value;
+        settings.SfxVolume = sfxSlider.value;
+    }
+
+    private void OnApplicationFocus(bool focused)
+    {
+        if (!focused) PauseForInterruption();
+    }
+
+    private void OnApplicationPause(bool paused)
+    {
+        if (paused) PauseForInterruption();
+    }
+
+    private void PauseForInterruption()
+    {
+        if (settings == null) return;
+        SavePreferences();
+        if (SceneManager.GetActiveScene().name == "Level") Open();
+    }
+
+    private void ToggleReminders()
+    {
+        if (!settings.RemindersOn) ShowReminderQuestion();
+        else
+        {
+            settings.RemindersOn = false;
+            Services.Notifications.CancelReminder();
+            RefreshReminderLabel();
+        }
+    }
+
+    public void ShowReminderQuestion()
+    {
+        if (reminderQuestion == null || askingReminderPermission) return;
+        reminderOpenedFromSettings = isOpen;
+        Open();
+        var questionRect = (RectTransform)reminderQuestion.transform;
+        Vector2 available = ((RectTransform)panel.transform).rect.size;
+        float scale = Mathf.Min(available.x * 0.9f / questionRect.rect.width,
+            available.y * 0.9f / questionRect.rect.height);
+        questionRect.localScale = Vector3.one * scale;
+        mixPanel.gameObject.SetActive(false);
+        reminderQuestion.SetActive(true);
+    }
+
+    private async void AcceptReminder()
+    {
+        if (askingReminderPermission) return;
+        askingReminderPermission = true;
+        reminderYesButton.interactable = reminderNoButton.interactable = false;
+        settings.ReminderPromptShown = true;
+        try
+        {
+            settings.RemindersOn = await Services.Notifications.RequestPermissionAsync();
+        }
+        catch (Exception e)
+        {
+            settings.RemindersOn = false;
+            Debug.LogWarning($"Reminder permission unavailable: {e.Message}");
+        }
+        finally
+        {
+            askingReminderPermission = false;
+            if (this != null)
+            {
+                reminderYesButton.interactable = reminderNoButton.interactable = true;
+                CloseReminderQuestion();
+            }
+        }
+    }
+
+    private void DeclineReminder()
+    {
+        settings.ReminderPromptShown = true;
+        settings.RemindersOn = false;
+        Services.Notifications.CancelReminder();
+        CloseReminderQuestion();
+    }
+
+    private void CloseReminderQuestion()
+    {
+        PlayerPrefs.DeleteKey("HellRun.ReminderOfferPending");
+        PlayerPrefs.Save();
+        reminderQuestion.SetActive(false);
+        mixPanel.gameObject.SetActive(true);
+        RefreshReminderLabel();
+        if (!reminderOpenedFromSettings) Close();
+    }
+
+    private void RefreshReminderLabel()
+    {
+        if (remindersLabel != null) remindersLabel.text = settings.RemindersOn ? "REMINDERS: ON" : "REMINDERS: OFF";
     }
 
     private void RefreshBackend()
@@ -122,6 +236,12 @@ public class SettingsMenu : MonoBehaviour
         string id = UgsService.PlayerId;
         playerIdText.text = string.IsNullOrEmpty(id) ? "ID: offline" : $"ID: {id}";
         syncStatusText.text = Services.Save is CloudSaveService cloud ? cloud.Status : UgsService.Status;
+        if (versionText != null)
+        {
+            string buildId = Application.isEditor ? "EDITOR" : Application.buildGUID;
+            if (buildId.Length > 8) buildId = buildId.Substring(0, 8);
+            versionText.text = $"V{Application.version} | BUILD {buildId.ToUpperInvariant()}";
+        }
     }
 
     public async void CreateAccount() => await ChangeAccountAsync(true);
@@ -206,6 +326,9 @@ public class SettingsMenu : MonoBehaviour
     private void OnDestroy()
     {
         if (analyticsToggle != null) analyticsToggle.onValueChanged.RemoveListener(SetAnalyticsConsent);
+        if (remindersButton != null) remindersButton.onClick.RemoveListener(ToggleReminders);
+        if (reminderYesButton != null) reminderYesButton.onClick.RemoveListener(AcceptReminder);
+        if (reminderNoButton != null) reminderNoButton.onClick.RemoveListener(DeclineReminder);
         if (musicSlider != null) musicSlider.onValueChanged.RemoveListener(SetMusicVolume);
         if (sfxSlider != null) sfxSlider.onValueChanged.RemoveListener(SetSfxVolume);
         if (createAccountButton != null) createAccountButton.onClick.RemoveListener(CreateAccount);

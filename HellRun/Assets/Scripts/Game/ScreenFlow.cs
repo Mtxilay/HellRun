@@ -11,14 +11,16 @@ public class ScreenFlow : MonoBehaviour
         SceneManager.LoadScene("Level");
     }
 
-    public void CompleteLevel()
+    public async void CompleteLevel()
     {
         if (Services.Settings.VibrationOn)
         {
             Handheld.Vibrate();
             Debug.Log("Vibration triggered on level completion.");
         }
+        var upload = Services.Save.FlushAsync();
         LoadHome();
+        await upload;
             
     }
 

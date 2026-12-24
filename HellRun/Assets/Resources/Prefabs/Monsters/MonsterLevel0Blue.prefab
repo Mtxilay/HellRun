@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 5529877811820879420}
   - component: {fileID: 7925803078345683623}
   - component: {fileID: 6370632971350037959}
+  - component: {fileID: 6100029757788837887}
   m_Layer: 0
   m_Name: MonsterLevel0Blue
   m_TagString: Untagged
@@ -86,7 +87,7 @@ SpriteRenderer:
   m_SortingLayer: 2
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 0b263f1ea5011534394505a49122b7e1, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 224d40fd885eccd4594fb85b50d7fb35, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -160,6 +161,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::MonsterHealth
   maxHealth: 100
   chordType: 0
+  rageRewardMultiplier: 1
 --- !u!114 &7925803078345683623
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -172,6 +174,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e977e329372d3d24c8244005f3f3b3c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::MonsterAttacker
+  attackDamage: 10
 --- !u!114 &6370632971350037959
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -184,3 +187,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa462bcb54cfbda40a541138902f14c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::CrystalDispener
+  crystalPrefab: {fileID: 8984856022035803831, guid: fc9fe4c3f2f3d5a4bbbb52e6ded7093f, type: 3}
+  repairPrefab: {fileID: 211570870751623871, guid: a312df26f8f07dd429ebe5d8427f6a7e, type: 3}
+  ragePrefab: {fileID: 216694866135354323, guid: 9367e6c2fd7aa9a41a47438144d298f8, type: 3}
+  repairChance: 0.08
+  rageChance: 0.12
+  crystalMultiplier: 1
+--- !u!114 &6100029757788837887
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2035438712587513780}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3075ef54bd761cb4c8b90827b4ba117d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::MonsterAnimation
+  idle: {fileID: 21300000, guid: 224d40fd885eccd4594fb85b50d7fb35, type: 3}
+  walkLeft: {fileID: 21300000, guid: d9cb0ff65dd622c438ee590092ae42ff, type: 3}
+  walkRight: {fileID: 21300000, guid: 2ed5898d5496de44a8f6ad1b6f1ecab1, type: 3}
+  attackWindup: {fileID: 21300000, guid: 179178b29e780c344a5219292e56e3c8, type: 3}
+  attackStrike: {fileID: 21300000, guid: 32ab283b0ca79c044b2b83d356f499ff, type: 3}
+  walkFrameInterval: 0.16
+  windupDuration: 0.2
+  strikeDuration: 0.18

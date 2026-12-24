@@ -2,40 +2,71 @@ using UnityEngine;
 
 public class MonsterGenerator : MonoBehaviour
 {
-    private GameObject[] monsterPrefabs;
+    [SerializeField] private GameObject[] encounterPrefabs;
+    [SerializeField] private GameObject[] heavyMonsterPrefabs;
+    [SerializeField] private GameObject[] normalMonsterPrefabs;
+    public float maxIntervalTime = 3;
+    public float minSpawnInterval = 1.5f;
+    [SerializeField, Min(1)] private int heavyUnlockKills = 10;
+    private LevelManager levelManager;
+    private float timer;
+    private float spawnInterval = 2;
 
-    private float spawnInterval = 3; // Time interval between monster spawns
-
-    public float maxIntervalTime=3;
-    public float minSpawnInterval = 1f; // Minimum time interval between monster spawns
-
-    public float spawnCurve = 0.99f;
-
-    private float timer = 0f;
-    void Start()
+    private void Start()
     {
-       monsterPrefabs = Resources.LoadAll<GameObject>("Prefabs/Monsters"); 
-       spawnInterval=maxIntervalTime;
+        levelManager = GetComponentInParent<LevelManager>();
+    }
+
+    private GameObject ChooseUnlockedMonster()
+    {
+        int count = 0;
+        foreach (var prefab in normalMonsterPrefabs)
+            if (levelManager.IsChordUnlocked(prefab.GetComponent<MonsterHealth>().Chord)) count++;
+        if (count == 0) return null;
+        int choice = Random.Range(0, count);
+        foreach (var prefab in normalMonsterPrefabs)
+            if (levelManager.IsChordUnlocked(prefab.GetComponent<MonsterHealth>().Chord) && choice-- == 0) return prefab;
+        return null;
     }
 
     public void GenerateMonster()
     {
-        if(timer >= spawnInterval)
+        timer += Time.deltaTime;
+        if (timer < spawnInterval || encounterPrefabs == null || encounterPrefabs.Length == 0) return;
+        timer = 0;
+        int index = Random.Range(0, encounterPrefabs.Length);
+        // Give the player time to learn before introducing split formations.
+        if (index == 2 && levelManager.KillCount < 5) index = 0;
+        float mirror = Random.value < 0.5f ? -1 : 1;
+        float length = 0;
+        foreach (Transform entry in encounterPrefabs[index].transform)
         {
-            spawnInterval=Random.Range(minSpawnInterval,maxIntervalTime);    
-            timer = 0f;
-            int randomIndex = Random.Range(0, monsterPrefabs.Length);
-            GameObject monsterPrefab = monsterPrefabs[randomIndex];
-            Vector3 spawnPosition = new Vector3(ChooseRandomLane(),transform.position.y,transform.position.z);
-            Instantiate(monsterPrefab, spawnPosition, Quaternion.identity, transform);
-            maxIntervalTime = Mathf.Max(minSpawnInterval, maxIntervalTime * spawnCurve);
+            GameObject prefab = entry.gameObject;
+            var monster = prefab.GetComponent<MonsterHealth>();
+            if (monster != null)
+            {
+                prefab = ChooseUnlockedMonster();
+                if (prefab == null) continue;
+                monster = prefab.GetComponent<MonsterHealth>();
+            }
+            if (monster != null && levelManager.KillCount >= heavyUnlockKills && Random.value < 0.25f)
+            {
+                foreach (var heavy in heavyMonsterPrefabs)
+                    if (heavy.GetComponent<MonsterHealth>().Chord == monster.Chord)
+                    {
+                        prefab = heavy;
+                        break;
+                    }
+            }
+            Vector3 offset = entry.localPosition;
+            offset.x *= mirror;
+            var spawned = Instantiate(prefab, transform.position + offset, Quaternion.identity, transform);
+            var crystal = spawned.GetComponent<CrystalPickup>();
+            if (crystal != null) crystal.Initialize(Services.Config.Economy.crystalsPerMonster);
+            length = Mathf.Max(length, offset.y);
         }
-        else timer += Time.deltaTime; 
-    }
-
-    private int ChooseRandomLane()
-    {
-        int randomLane = Random.Range(-1, 2); // Assuming there are 3 lanes (0, 1, 2)
-        return randomLane;
+        // Let the whole pattern enter before starting the next, even at higher speed.
+        spawnInterval = length / Mathf.Max(0.1f, levelManager.currentSpeed)
+            + Random.Range(minSpawnInterval, Mathf.Max(minSpawnInterval, maxIntervalTime));
     }
 }

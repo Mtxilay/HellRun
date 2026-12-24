@@ -1,3 +1,11 @@
 {
-	"name": "Services"
+    "name": "Services",
+    "references": [
+        "Unity.Services.Core",
+        "Unity.Services.Core.Environments",
+        "Unity.Services.Authentication",
+        "Unity.Services.CloudSave",
+        "Unity.Services.CloudSave.Internal",
+        "Unity.Services.RemoteConfig"
+    ]
 }

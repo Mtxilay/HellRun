@@ -1,0 +1,11 @@
+{
+  "$schema": "https://ugs-config-schemas.unity3d.com/v1/remote-config.schema.json",
+  "entries": {
+    "crystalsPerMonster": 5,
+    "upgradeBaseCost": 100,
+    "upgradeGrowth": 1.35
+  },
+  "types": {
+    "upgradeGrowth": "FLOAT"
+  }
+}

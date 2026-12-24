@@ -1,7 +1,8 @@
 public enum ChordType
 {
-    D,
-    E,
-    F,
-    G
+    D = 0,
+    E = 1,
+    B = 2,
+    G = 3,
+    A = 4
 }

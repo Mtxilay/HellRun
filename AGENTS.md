@@ -6,7 +6,7 @@ If using Claude Code, also create a `CLAUDE.md` containing one line: `@AGENTS.md
 
 ## The game
 
-Hell Run is a fast-paced, metal-themed roguelike rhythm runner for Android, played in portrait mode with one thumb. The player automatically runs through three lanes of Hell, dodging monsters, avoiding traps, and collecting loot while using color-matched guitar chords to fire lasers at enemies in the current lane. Playing chords in sync with heavy metal drum beats deals significantly more damage, while using the wrong chord color deals very little damage. Enemies that reach the player force melee combat, damaging the guitar's durability until it breaks and the run ends. Running and defeating monsters fill a Rage bar that can be consumed to unleash powerful attacks. Players face increasingly difficult enemies and bosses, with Solo Mode available during boss fights. Between runs, they can unlock and upgrade guitars with different stats and unique abilities. Procedurally generated encounters make each run different as players progress through Hell and attempt to escape.
+Hell Run is a metal-themed, three-lane combat runner for Android, played in portrait mode with one thumb. The player dodges monsters, collects crystals and fires color-matched guitar attacks. Guitar durability ends the run; Rage automatically grants temporary double damage. Kills unlock more chord colors and enemy varieties during each run. Between runs, crystals buy separate guitar damage and durability upgrades. The current scope is one endless environment; rhythm timing, bosses, traps, additional areas and special guitar abilities are future work.
 
 ## Tech
 
@@ -17,17 +17,13 @@ Hell Run is a fast-paced, metal-themed roguelike rhythm runner for Android, play
 
 ## Architecture
 
-All gameplay takes place in a single Level scene. The game contains three main levels, each procedurally generated from reusable environment assets and enemy encounters.
-
-Each level has its own environment, enemies, and boss. To advance, the player must defeat a predetermined number of monsters to trigger the boss fight, then defeat the boss.
-
-Difficulty increases dynamically within each level based on the number of monsters killed. As the kill count rises, enemies become stronger, movement speeds up, and the music tempo increases, making combat progressively more challenging.
-
-Difficulty also increases between levels, introducing tougher enemies, faster gameplay, and more complex encounters. Completing all three levels allows the player to escape Hell.
-
-During runs, players collect monster parts and other resources that can be used to upgrade their guitars between runs.
-
-Additional systems, configuration locations, and initialization order will be documented as they are implemented.
+- Scenes: start at `Assets/Scenes/BootStrap.unity`, then Home for menus/upgrades and Level for the run. `ScreenFlow` handles navigation. The persistent `BootStrap` creates services, initializes UGS, loads progress/configuration with bounded network waits, then opens Home.
+- Assemblies: `Assets/Scripts/Services/Services.asmdef` contains service interfaces and implementations. `Assets/Scripts/Game/Game.asmdef` references Services for gameplay. `Assets/Scripts/Menu/` uses Unity's default `Assembly-CSharp`; the imported Bloodlines UI has its own assembly.
+- Service access: the static `Services` class exposes save, settings, config, analytics, haptics and notifications. `UgsService` initializes Authentication in the `development` environment. Keep SDK calls inside service implementations.
+- Persistence: `CloudSaveService` writes per-player local PlayerPrefs snapshots and syncs completed progress to Cloud Save. `RunCrystalCounter` checkpoints unfinished crystals on interruptions; a killed run is awarded once at startup. `SettingsService` stores device preferences through `PlayerPrefsSaveService`.
+- Configuration: defaults live in `Assets/Scripts/Services/EconomyConfig.asset`; `ScriptableObjectConfigService` applies Remote Config to a runtime copy. Per-guitar base stats/upgrade increments live in `GuitarData` assets under `Assets/Scripts/Game/Player/Guitars/`. `MetaManager` purchases separate saved damage/durability levels; `GuitarCard` displays them.
+- Gameplay: `LevelManager` controls speed growth, kills and chord unlocks; `MonsterGenerator` spawns encounters. Player scripts handle swipes, lane movement, attacks, durability and Rage. Use scaled game time so Settings can pause the run.
+- Android: `AndroidHaptics` uses JNI; `AndroidNotificationService` schedules the optional reminder. Minimum API 26 is retained for the LG Q7; target API is resolved by Unity's Automatic setting. Do not raise the minimum without checking phone compatibility.
 
 ## Rules for AI
 
@@ -40,7 +36,7 @@ Additional systems, configuration locations, and initialization order will be do
 - Avoid unnecessary abstractions, dependencies, and overengineering.
 - Reuse existing components and Unity functionality when possible.
 - Don't implement additional features beyond the requested scope without approval.
-- Prioritize rhythm-based guitar combat as the core gameplay mechanic.
+- Prioritize color-matched guitar combat; rhythm timing is deferred.
 
 ## Conventions
 

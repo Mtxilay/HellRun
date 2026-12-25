@@ -19,6 +19,7 @@ public class NormalAttack : MonoBehaviour
 
     private float damage;
     private ChordType chord;
+    private System.Action onMatchingHit;
     private bool enemyProjectile;
     private Vector2 direction = Vector2.up;
 
@@ -36,10 +37,11 @@ public class NormalAttack : MonoBehaviour
         laser.transform.position = origin;
     }
 
-    public void Initialize(float damage, ChordType chord)
+    public void Initialize(float damage, ChordType chord, System.Action onMatchingHit = null)
     {
         this.damage = damage;
         this.chord = chord;
+        this.onMatchingHit = onMatchingHit;
         Sprite sprite = GetSpriteForChord(chord);
         this.GetComponentInChildren<SpriteRenderer>().sprite = sprite != null ? sprite : spriteD;
     }
@@ -77,6 +79,7 @@ public class NormalAttack : MonoBehaviour
                 var monster = hit.collider.GetComponentInParent<MonsterHealth>();
                 if (monster == null) continue;
                 if (traveled < hit.distance) break;
+                if (!monster.IsDead && monster.Chord == chord) onMatchingHit?.Invoke();
                 monster.onDamage(damage, chord);
             }
             finished = true;

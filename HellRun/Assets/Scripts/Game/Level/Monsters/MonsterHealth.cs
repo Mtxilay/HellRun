@@ -24,7 +24,7 @@ public class MonsterHealth : MonoBehaviour
         if (dead || damage <= 0) return;
         bool matched = attackChord == chordType;
         levelManager?.PlayMonsterHitSound();
-        currentHealth -= damage * (matched ? 1 : 0.5f);
+        currentHealth -= damage * (matched ? 1 : 0.2f);
         if (currentHealth > 0) return;
         dead = true;
         levelManager?.RegisterKill(matched, rageRewardMultiplier);

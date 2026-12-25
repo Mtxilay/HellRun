@@ -1,5 +1,17 @@
 # Decision log
 
+## 2026-12-24 — Rapid chord attacks
+
+Chose: allow rapid taps; after eight shots without a matching-color hit, pause shooting for 0.5 seconds. A matching hit resets the shared counter and cooldown. Wrong-color attacks deal 20% damage. This keeps successful combat responsive while limiting blind tapping.
+AI: compared roguelite attack rules and updated the existing attack scripts; Ilay will playtest.
+Who: Ilay.
+
+## 2026-12-24 — Fix earlier milestone feedback
+
+Chose: address the lecturer's requested fixes from previous milestones on `feedback-fixes`, keeping the Milestone 8 submission unchanged. Update the architecture, scope, credits, evidence links and portrait UI. Focus the pitch on the current combat runner; rhythm, bosses and three areas are future work. Keep minimum API 26 for the LG Q7 instead of the requested API 29, and document this compatibility exception.
+AI: reviewed the feedback against the current project and implemented the approved fixes.
+Who: Ilay.
+
 ## 2026-12-18 — Phone interruptions and reminders
 
 Chose: a killed run counts as death. Save collected crystals locally on focus loss and pause; a fresh launch awards the saved total once and returns Home. A surviving session returns paused. Ask "Want a reminder?" after the first completed run, then request Android permission only after Yes. Schedule one reminder 24 hours after leaving, within 09:00–22:00: "Ready for another run? Your guitar is waiting in Hell." Cancel on return; no repeating reminders. Settings can disable reminders and vibration.

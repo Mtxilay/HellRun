@@ -60,8 +60,8 @@ public class SettingsMenu : MonoBehaviour
         SetSfxVolume(sfxSlider.value);
         musicSlider.onValueChanged.AddListener(SetMusicVolume);
         sfxSlider.onValueChanged.AddListener(SetSfxVolume);
-        createAccountButton.onClick.AddListener(CreateAccount);
-        signInButton.onClick.AddListener(SignIn);
+        if (createAccountButton != null) createAccountButton.onClick.AddListener(CreateAccount);
+        if (signInButton != null) signInButton.onClick.AddListener(SignIn);
         resumeButton.onClick.AddListener(Close);
         backButton.onClick.AddListener(BackToMenu);
         if (remindersButton != null) remindersButton.onClick.AddListener(ToggleReminders);
@@ -104,17 +104,14 @@ public class SettingsMenu : MonoBehaviour
         }
         panel.SetActive(true);
         bool home = SceneManager.GetActiveScene().name == "Home";
-        playerIdText.rectTransform.anchoredPosition = new Vector2(0, home ? -1900 : -1460);
-        syncStatusText.rectTransform.anchoredPosition = new Vector2(0, home ? -1810 : -1380);
-        if (versionText != null)
-            versionText.rectTransform.anchoredPosition = new Vector2(0, home ? -1960 : -1510);
-        mixPanel.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, home ? 2300 : 1850);
         Canvas.ForceUpdateCanvases();
-        Vector2 available = ((RectTransform)panel.transform).rect.size;
-        float scale = Mathf.Min(available.x * 0.9f / mixPanel.rect.width, available.y * 0.94f / mixPanel.rect.height);
+        var safeArea = (RectTransform)mixPanel.parent;
+        Vector2 available = safeArea.rect.size;
+        float scale = Mathf.Min(1, available.x * 0.9f / mixPanel.rect.width, available.y * 0.94f / mixPanel.rect.height);
         mixPanel.localScale = Vector3.one * scale;
-        accountForm.SetActive(home);
-        accountHint.SetActive(!home);
+        mixPanel.anchoredPosition = Vector2.zero;
+        if (accountForm != null) accountForm.SetActive(home);
+        if (accountHint != null) accountHint.SetActive(!home);
         RefreshBackend();
     }
 
@@ -174,10 +171,12 @@ public class SettingsMenu : MonoBehaviour
         reminderOpenedFromSettings = isOpen;
         Open();
         var questionRect = (RectTransform)reminderQuestion.transform;
-        Vector2 available = ((RectTransform)panel.transform).rect.size;
-        float scale = Mathf.Min(available.x * 0.9f / questionRect.rect.width,
+        var safeArea = (RectTransform)questionRect.parent;
+        Vector2 available = safeArea.rect.size;
+        float scale = Mathf.Min(1, available.x * 0.9f / questionRect.rect.width,
             available.y * 0.9f / questionRect.rect.height);
         questionRect.localScale = Vector3.one * scale;
+        questionRect.anchoredPosition = Vector2.zero;
         mixPanel.gameObject.SetActive(false);
         reminderQuestion.SetActive(true);
     }
@@ -234,8 +233,8 @@ public class SettingsMenu : MonoBehaviour
     private void RefreshBackend()
     {
         string id = UgsService.PlayerId;
-        playerIdText.text = string.IsNullOrEmpty(id) ? "ID: offline" : $"ID: {id}";
-        syncStatusText.text = Services.Save is CloudSaveService cloud ? cloud.Status : UgsService.Status;
+        if (playerIdText != null) playerIdText.text = string.IsNullOrEmpty(id) ? "ID: offline" : $"ID: {id}";
+        if (syncStatusText != null) syncStatusText.text = Services.Save is CloudSaveService cloud ? cloud.Status : UgsService.Status;
         if (versionText != null)
         {
             string buildId = Application.isEditor ? "EDITOR" : Application.buildGUID;

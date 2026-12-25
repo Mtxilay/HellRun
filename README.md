@@ -4,12 +4,16 @@
 **Course:** Mobile Game Development, Shenkar
 
 ## The game in one sentence
-A fast paced rouge like endless runner where the player tries to escape hell using the epic power of metal
+A portrait combat runner: dodge demons, fire color-matched guitar attacks, collect crystals and upgrade the guitar between runs.
 
 ## How to open and build
-1. Open the project in Unity 6 LTS (the exact version is on Moodle).
+1. Open the nested `HellRun/` project in Unity **6000.6.7f1**, as recorded in `ProjectSettings/ProjectVersion.txt`.
 2. File → Build Profiles → Android → Switch Platform.
 3. Build and run on an Android phone.
+
+Start play from `Assets/Scenes/BootStrap.unity` so services load before Home. The current scope is one endless area; rhythm timing, bosses and three distinct areas are future work, as described in [pitch.md](pitch.md).
+
+**Android compatibility exception:** minimum API **26** is retained for the LG Q7 test phone rather than the lecturer's requested API 29. Target API remains Unity's Automatic setting, which resolved to 36 in the Milestone 8 audited build. Minimum and target API serve different purposes.
 
 ## Repo map
 | File | What it is |
@@ -17,6 +21,39 @@ A fast paced rouge like endless runner where the player tries to escape hell usi
 | `pitch.md` | One-page pitch of the game |
 | `DECISIONS.md` | Every real decision the team made, and why |
 | `AGENTS.md` | Context for AI coding tools: architecture, rules, conventions |
+| [CREDITS.md](CREDITS.md) | Asset authors, AI assistance and source details still awaiting confirmation |
+| [PERMISSIONS.md](PERMISSIONS.md) | Permissions in the audited Android manifest and who added them |
+| [PERFORMANCE.md](PERFORMANCE.md) | Measured LG Q7 performance comparisons |
+| [EVENTS.md](EVENTS.md) | Analytics events, parameters and funnel |
+
+## Economy and evidence
+
+[Hell Run Economy Sheet](https://docs.google.com/spreadsheets/d/1xlxImJrkakpA8mQCSBSH1ui8sPV1RwyWCuFl9BrWrYw/edit?gid=2000618970#gid=2000618970) — link viewing enabled and verified on 2026-12-24. Runtime defaults live in `EconomyConfig.asset`; the code calculates upgrade costs from the base cost and growth curve, saves separate damage/durability levels and awards collected crystals when a run ends in death.
+
+- Milestone 5: [performance measurements and screenshots](PERFORMANCE.md).
+- Milestone 6: [before uninstall](recordings/Before%20Uninstall.MOV) and [after reinstall](recordings/After%20Reinstall.MOV).
+- Milestone 7: [received events](recordings/Milestone7/event-browser.png) and [working funnel](recordings/Milestone7/funnel.png).
+- Milestone 8: [crystal recovery video](recordings/Milestone8/crystal-recovery-2x.mp4) and [return notification](recordings/Milestone8/notification.jpg).
+
+Earlier milestone videos mentioned in the lecturer's feedback have not been recovered here; the links above identify the evidence actually stored in this repo.
+
+Feedback corrections are developed on `feedback-fixes`. Open a pull request before merging on GitHub; keep the submitted milestone branches unchanged.
+
+### Feedback fixes — 2026-12-24
+
+Updated the pitch and AGENTS architecture to reflect the current game. Home and Level now both use a 1080×1920 Canvas Scaler reference. Home's existing layout and safe-area component are preserved; upgrade cards use Bloodlines UI artwork with readable text. Level's Settings target is 260×140; its five chord targets are 250×250 in reference-canvas units. Small Settings/account buttons were raised to at least 140 units high. All six Android adaptive-icon slots use the existing guitar artwork over the Bloodlines background.
+
+Editor review: Home, upgrades, Settings and Level checked; no Console errors. The saved balance stayed at 325 during the UI review; no upgrade was bought or run reward earned. These are current Editor screenshots, not replacements for required phone videos:
+
+- [Home and crystal balance](recordings/FeedbackFixes/home.png)
+- [Guitar upgrades](recordings/FeedbackFixes/upgrades.png)
+- [Level HUD and chord buttons](recordings/FeedbackFixes/level.png)
+
+Original asset-source/license details still awaiting confirmation are listed explicitly in [CREDITS.md](CREDITS.md). Rebuild Android to apply the app icon and scene changes on the phone.
+
+The upgrade Scroll View stretches inside its parent with padding; cards use normal UI dimensions at scale 1, a Vertical Layout Group and a Content Size Fitter. Settings backgrounds fill the screen while their controls stay inside the safe area; Home keeps its account menu and Level keeps its shorter menu.
+
+Combat now allows eight shots without a matching-color hit before a 0.5-second cooldown. A matching hit resets both the counter and cooldown across all chord buttons; wrong-color hits deal 20% damage. During cooldown the buttons dim and a large orange-red COOLDOWN label pulses below them, inside the safe area. These later changes compiled without errors, but gameplay and the revised scroll layout await Ilay's manual check; no Play-mode tests were run for them.
 
 ## Architecture 14.11.26:
 

@@ -203,6 +203,7 @@ MonoBehaviour:
   economyConfig: {fileID: 11400000, guid: 05f72ef598fdd81448786e5034ec9aa9, type: 2}
   guitars:
   - {fileID: 11400000, guid: 5d0a74ee1e7b52945b874600afc29464, type: 2}
+  - {fileID: 11400000, guid: 2102837b9e3c8c64ea91d7ae409d384f, type: 2}
   loadingText: {fileID: 1619583682}
 --- !u!4 &883517001
 Transform:

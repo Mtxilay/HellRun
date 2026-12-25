@@ -28,6 +28,29 @@ public static class MetaManager
         return BuyUpgrade(guitarID, $"Guitar{guitarID}DamageLevel", "damage");
     }
 
+    public static bool BuyGuitar(GuitarData guitar)
+    {
+        if (guitar == null || guitar.guitarID <= 0 || guitar.purchasePrice < 0 ||
+            GetGuitarProgression(guitar.guitarID).unlocked)
+            return false;
+
+        int balance = Services.Save.GetInt("crystals");
+        if (balance < guitar.purchasePrice) return false;
+        Services.Save.SetInt("crystals", balance - guitar.purchasePrice);
+        Services.Save.SetInt($"Guitar{guitar.guitarID}LockState", 1);
+        EquipGuitar(guitar.guitarID);
+        Services.Haptics?.Play(Haptic.Upgrade);
+        return true;
+    }
+
+    public static bool EquipGuitar(int guitarID)
+    {
+        if (!GetGuitarProgression(guitarID).unlocked) return false;
+        currentGuitarID = guitarID;
+        Services.Save.SetInt("CurrentGuitarID", guitarID);
+        return true;
+    }
+
     public static bool BuyGuitarDurabilityUpgrade(int guitarID)
     {
         return BuyUpgrade(guitarID, $"Guitar{guitarID}DurabilityLevel", "durability");

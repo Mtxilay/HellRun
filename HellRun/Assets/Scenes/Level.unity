@@ -1984,6 +1984,7 @@ GameObject:
   m_Component:
   - component: {fileID: 677787009}
   - component: {fileID: 677787008}
+  - component: {fileID: 677787010}
   m_Layer: 0
   m_Name: Audio Source
   m_TagString: Untagged
@@ -2002,11 +2003,11 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 93c19633ffcb8d545b8f1fd01ceccf21, type: 3}
-  m_PlayOnAwake: 1
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
   m_Volume: 0.166
   m_Pitch: 1
-  Loop: 1
+  Loop: 0
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -2103,6 +2104,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &677787010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 677787007}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 745d21fad37f9af489e71b4ac2e39d90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::RandomMusic
+  musicFolder: Music
 --- !u!1 &703900077
 GameObject:
   m_ObjectHideFlags: 0
@@ -2369,6 +2383,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game::PlayerGuitar
   equippedGuitar: {fileID: 11400000, guid: 5d0a74ee1e7b52945b874600afc29464, type: 2}
+  guitars:
+  - {fileID: 11400000, guid: 5d0a74ee1e7b52945b874600afc29464, type: 2}
+  - {fileID: 11400000, guid: 2102837b9e3c8c64ea91d7ae409d384f, type: 2}
   Damage: 0
 --- !u!114 &722440582
 MonoBehaviour:

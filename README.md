@@ -55,6 +55,14 @@ The upgrade Scroll View stretches inside its parent with padding; cards use norm
 
 Combat now allows eight shots without a matching-color hit before a 0.5-second cooldown. A matching hit resets both the counter and cooldown across all chord buttons; wrong-color hits deal 20% damage. During cooldown the buttons dim and a large orange-red COOLDOWN label pulses below them, inside the safe area. These later changes compiled without errors, but gameplay and the revised scroll layout await Ilay's manual check; no Play-mode tests were run for them.
 
+### Guitars and music — 2026-12-25
+
+The collection shows Basic Guitar and Hellfire Guitar once each. Hellfire starts locked at **2,000 crystals**, with **150 base damage and 150 durability**. Edit its `purchasePrice`, base stats, upgrade increments and picture in `HellRun/Assets/Scripts/Game/Player/Guitars/HellfireGuitar.asset`. Buying saves the unlock and equips it; owned guitars can be selected freely from their cards. Each guitar keeps separate upgrade levels, and the next run loads the saved selection.
+
+Add music files to **`HellRun/Assets/Resources/Music/`**, then rebuild Android to include them. The `RandomMusic` component on Level's existing music AudioSource chooses a random song at run start and plays another when it ends. With multiple songs it avoids an immediate repeat; with one song it repeats that song. Keep music imports set to **Streaming**. Settings still controls the same AudioSource and music volume.
+
+The playlist contains the existing Chiptune Anime Rock Fusion track plus Ilay's four supplied MP3s. The Metallica cover is removed from the current project. No audio was downloaded from YouTube. Track credits and outstanding source/license records are in [CREDITS.md](CREDITS.md). Purchase/equip flow and track transitions await Ilay's manual testing; no Play-mode tests were run for these changes.
+
 ## Architecture 14.11.26:
 
 <img width="716" height="522" alt="HellRunArch141126" src="https://github.com/user-attachments/assets/22596c35-35dd-4389-a54d-5f3829ea419d" />

@@ -4,6 +4,7 @@ using UnityEngine;
 public class PlayerGuitar : MonoBehaviour
 {
     [SerializeField] private GuitarData equippedGuitar;
+    [SerializeField] private GuitarData[] guitars = Array.Empty<GuitarData>();
     public event Action<float> OnDurabilityDamage;
 
     public float CurrentDurability { get; private set; }
@@ -17,6 +18,16 @@ public class PlayerGuitar : MonoBehaviour
 
     private void Awake()
     {
+        int selectedID = Services.Save.GetInt("CurrentGuitarID", 1);
+        foreach (var guitar in guitars)
+        {
+            if (guitar != null && guitar.guitarID == selectedID &&
+                Services.Save.GetInt($"Guitar{selectedID}LockState") == 1)
+            {
+                equippedGuitar = guitar;
+                break;
+            }
+        }
         int durabilityLevel = Services.Save.GetInt($"Guitar{equippedGuitar.guitarID}DurabilityLevel");
         MaxDurability = equippedGuitar.maxDurability + equippedGuitar.durabilityPerUpgrade * durabilityLevel;
         CurrentDurability = MaxDurability;

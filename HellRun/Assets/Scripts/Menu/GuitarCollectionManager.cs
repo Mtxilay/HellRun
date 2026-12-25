@@ -14,10 +14,10 @@ public class GuitarCollectionManager : MonoBehaviour
     void Start()
     {
         MetaManager.Initialize();
+        foreach (var card in collectionHolder.GetComponentsInChildren<GuitarCard>(true))
+            Destroy(card.gameObject);
         foreach (GuitarData guitar in guitars)
         {
-            if (!MetaManager.GetGuitarProgression(guitar.guitarID).unlocked)
-                continue;
             GuitarCard card = Instantiate(cardPrefab, collectionHolder.transform, false);
             card.Initialize(guitar, this);
             guitarCards.Add(card);
@@ -39,6 +39,15 @@ public class GuitarCollectionManager : MonoBehaviour
         bool bought = MetaManager.BuyGuitarDamageUpgrade(guitarID);
         SetCollectionDisplayData();
         if (bought) await Services.Save.FlushAsync();
+    }
+
+    public async void BuyOrEquipGuitar(GuitarData guitar)
+    {
+        bool changed = MetaManager.GetGuitarProgression(guitar.guitarID).unlocked
+            ? MetaManager.EquipGuitar(guitar.guitarID)
+            : MetaManager.BuyGuitar(guitar);
+        SetCollectionDisplayData();
+        if (changed) await Services.Save.FlushAsync();
     }
 
     public async void UpgradeDurability(int guitarID)

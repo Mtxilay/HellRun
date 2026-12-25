@@ -23,7 +23,7 @@ Each run starts with D and G unlocked. Kills unlock E, B and A, adding those col
 ## Meta
 Players collect crystals, repair pickups and Rage pickups during runs.
 
-Crystals banked at the end of a run buy separate damage and durability upgrades. The current collection has one guitar type; additional guitars and special abilities are deferred.
+Crystals banked at the end of a run buy separate damage and durability upgrades. Basic Guitar is free. Hellfire Guitar costs 2,000 crystals and has higher base damage and durability. Players can switch between owned guitars; further guitars and special abilities are deferred.
 
 Random encounters vary the enemies and pickups within one repeating environment.
 

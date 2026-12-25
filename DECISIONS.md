@@ -1,5 +1,17 @@
 # Decision log
 
+## 2026-12-25 — Purchasable second guitar
+
+Chose: Hellfire Guitar starts locked at 2,000 crystals, with 150 base damage and durability. Keep its price, stats and picture in its guitar asset. Buying equips it; switching owned guitars is free and saved.
+AI: generated the picture and reused the existing cards/save system; Ilay will playtest.
+Who: Ilay.
+
+## 2026-12-25 — Folder-based run music
+
+Chose: `RandomMusic` loads Streaming tracks from `Assets/Resources/Music`, chooses randomly each run and continues with another track when one ends. Avoid consecutive repeats. Remove the Metallica cover and add Ilay's four supplied MP3s; record creators in CREDITS.
+AI: implemented the player and imported supplied files; no YouTube audio was downloaded.
+Who: Ilay.
+
 ## 2026-12-24 — Rapid chord attacks
 
 Chose: allow rapid taps; after eight shots without a matching-color hit, pause shooting for 0.5 seconds. A matching hit resets the shared counter and cooldown. Wrong-color attacks deal 20% damage. This keeps successful combat responsive while limiting blind tapping.

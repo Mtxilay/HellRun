@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::GuitarData
   guitarName: BasicGuitar
   guitarID: 1
-  guitarImage: {fileID: 0}
+  guitarImage: {fileID: 21300000, guid: 0890fe7d75eeb6c47b9001253fff2f31, type: 3}
+  purchasePrice: 0
   baseDamage: 100
   maxDurability: 100
   damagePerUpgrade: 10

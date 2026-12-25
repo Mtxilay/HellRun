@@ -1565,6 +1565,7 @@ MonoBehaviour:
   cardPrefab: {fileID: 8476757207224288041, guid: 319cca6aa2fb57a4d8723b40a0e6ed50, type: 3}
   guitars:
   - {fileID: 11400000, guid: 5d0a74ee1e7b52945b874600afc29464, type: 2}
+  - {fileID: 11400000, guid: 2102837b9e3c8c64ea91d7ae409d384f, type: 2}
   crystalCounterText: {fileID: 186531934}
 --- !u!1 &619394800
 GameObject:
@@ -2246,7 +2247,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2392203070037946976, guid: 319cca6aa2fb57a4d8723b40a0e6ed50, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 162.1
+      value: 1682
       objectReference: {fileID: 0}
     - target: {fileID: 2392203070037946976, guid: 319cca6aa2fb57a4d8723b40a0e6ed50, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2302,7 +2303,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6154639351643834890, guid: 319cca6aa2fb57a4d8723b40a0e6ed50, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8640039183310994151, guid: 319cca6aa2fb57a4d8723b40a0e6ed50, type: 3}
       propertyPath: m_text
@@ -8777,7 +8778,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2392203070037946976, guid: 319cca6aa2fb57a4d8723b40a0e6ed50, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 0
+      value: 1682
       objectReference: {fileID: 0}
     - target: {fileID: 2392203070037946976, guid: 319cca6aa2fb57a4d8723b40a0e6ed50, type: 3}
       propertyPath: m_LocalPosition.x

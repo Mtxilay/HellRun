@@ -48,7 +48,7 @@ public class CloudSaveService : ISaveService
         ReadCache();
         if (PlayerPrefs.GetInt(MigrationKey) == 0)
         {
-            foreach (var key in new[] { "crystals", "CurrentGuitarID" }.Concat(guitarIds.SelectMany(id => new[]
+            foreach (var key in new[] { "crystals", "CurrentGuitarID", "lifetimeCrystalsEarned", "lastRewardedAdClaimDay", "lastRewardedAdClaimSecond" }.Concat(guitarIds.SelectMany(id => new[]
             {
                 $"Guitar{id}DamageLevel", $"Guitar{id}DurabilityLevel", $"Guitar{id}LockState"
             })))
@@ -66,7 +66,8 @@ public class CloudSaveService : ISaveService
     public void SetInt(string key, int value)
     {
         if (values.TryGetValue(key, out int oldValue) && value == oldValue) return;
-        values[key] = value;
+        if (key == "crystals") SetCrystalBalance(value);
+        else values[key] = value;
         revision++;
         dirty = true;
         StoreCache();
@@ -77,6 +78,35 @@ public class CloudSaveService : ISaveService
     public Task FlushAsync() => SyncAsync(false);
 
     public void SaveNow() => StoreCache();
+
+    private void SetCrystalBalance(int balance)
+    {
+        int previousBalance = GetInt("crystals");
+        int lifetime = GetInt("lifetimeCrystalsEarned", previousBalance);
+        long earned = System.Math.Max(0L, (long)balance - previousBalance);
+        values["lifetimeCrystalsEarned"] = (int)System.Math.Min(int.MaxValue, lifetime + earned);
+        values["crystals"] = balance;
+    }
+
+    public bool ClaimAdReward(int crystals, DateTime rewardTimeUtc, int waitingTimeSeconds)
+    {
+        if (crystals <= 0 || waitingTimeSeconds < 1) return false;
+
+        long now = new DateTimeOffset(rewardTimeUtc).ToUnixTimeSeconds();
+        int lastDay = GetInt("lastRewardedAdClaimDay", -1);
+        long lastClaim = (long)lastDay * 86400 + GetInt("lastRewardedAdClaimSecond");
+        if (now < 0 || (lastDay >= 0 && now - lastClaim < waitingTimeSeconds)) return false;
+
+        SetCrystalBalance((int)System.Math.Min(int.MaxValue, (long)GetInt("crystals") + crystals));
+        values["lastRewardedAdClaimDay"] = (int)(now / 86400);
+        values["lastRewardedAdClaimSecond"] = (int)(now % 86400);
+        revision++;
+        dirty = true;
+        // Save the reward and claim together so reopening cannot award it twice.
+        StoreCache();
+        Status = "Saved on device; cloud sync pending";
+        return true;
+    }
 
     public void SaveRunCrystals(int crystals)
     {
@@ -91,7 +121,7 @@ public class CloudSaveService : ISaveService
         if (awardCrystals) PlayerPrefs.SetInt("HellRun.ReminderOfferPending", 1);
         if (awardCrystals && runCrystals > 0)
         {
-            values["crystals"] = GetInt("crystals") + runCrystals;
+            SetCrystalBalance((int)System.Math.Min(int.MaxValue, (long)GetInt("crystals") + runCrystals));
             revision++;
             dirty = true;
         }

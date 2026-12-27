@@ -7,8 +7,27 @@ public class CrystalCounter : MonoBehaviour
     void Awake()
     {
         crystalCounterText = GetComponent<TextMeshProUGUI>();
+    }
+
+    private void OnEnable()
+    {
+        TimeManager.TimeUpdated += RefreshBalance;
+        RefreshBalance();
+    }
+
+    private void OnDisable()
+    {
+        TimeManager.TimeUpdated -= RefreshBalance;
+    }
+
+    public void RefreshBalance()
+    {
+        if (crystalCounterText == null)
+            crystalCounterText = GetComponent<TextMeshProUGUI>();
         int balance = Services.Save.GetInt("crystals");
-        crystalCounterText.text = balance.ToString();
+        string text = balance.ToString();
+        if (crystalCounterText.text != text)
+            crystalCounterText.text = text;
     }
 
 }

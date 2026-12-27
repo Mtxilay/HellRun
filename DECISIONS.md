@@ -1,5 +1,11 @@
 # Decision log
 
+## 2026-12-27 — Optional rewarded crystals
+
+Chose: place Watch & Earn on Home, available every 24 hours after a successful reward. Scale crystals with lifetime earnings, round down to tens, and configure the base, percentage and cap through UGS. The current maximum is 300 crystals. Keep an Inspector cooldown for testing and one shared ticker for countdown displays.
+AI: implemented the services and badge; Ilay chose the rules and confirmed the phone ad/reward callback.
+Who: Ilay.
+
 ## 2026-12-25 — Purchasable second guitar
 
 Chose: Hellfire Guitar starts locked at 2,000 crystals, with 150 base damage and durability. Keep its price, stats and picture in its guitar asset. Buying equips it; switching owned guitars is free and saved.

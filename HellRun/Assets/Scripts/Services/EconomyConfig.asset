@@ -14,6 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Services::EconomyConfig
   crystalsPerMonster: 5
   crystalsPerBoss: 80
+  adRewardBaseCrystals: 25
+  adRewardLifetimePercent: 1
+  adRewardMaxCrystals: 300
   upgradeBaseCost: 100
   upgradeGrowth: 1.35
   upgradeMaxLevel: 10

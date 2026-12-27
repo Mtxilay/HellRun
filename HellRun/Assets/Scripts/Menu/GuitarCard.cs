@@ -49,10 +49,21 @@ public class GuitarCard : MonoBehaviour
         bool equipped = Services.Save.GetInt("CurrentGuitarID", 1) == guitarID;
         if (purchaseText != null)
             purchaseText.text = progression.unlocked ? (equipped ? "EQUIPPED" : "USE GUITAR")
-                : $"BUY: {guitar.purchasePrice:N0} CRYSTALS";
+                : $"UNLOCK FOR {guitar.purchasePrice} CRYSTALS";
         if (purchaseButton != null)
+        {
             purchaseButton.interactable = progression.unlocked ? !equipped
                 : Services.Save.GetInt("crystals") >= guitar.purchasePrice;
+            var rect = (RectTransform)purchaseButton.transform;
+            rect.sizeDelta = new Vector2(rect.sizeDelta.x, progression.unlocked ? 140 : 300);
+            rect.anchoredPosition = new Vector2(0, progression.unlocked ? 140 : 520);
+        }
+        currentDamageText.gameObject.SetActive(progression.unlocked);
+        currentDurabilityText.gameObject.SetActive(progression.unlocked);
+        if (DamageUpgradeAmount != null) DamageUpgradeAmount.gameObject.SetActive(progression.unlocked);
+        if (DurabilityUpgradeAmount != null) DurabilityUpgradeAmount.gameObject.SetActive(progression.unlocked);
+        damageUpgradeButton.gameObject.SetActive(progression.unlocked);
+        durabilityUpgradeButton.gameObject.SetActive(progression.unlocked);
         if (guitarImage != null)
             guitarImage.color = progression.unlocked ? Color.white : new Color(.4f, .4f, .4f, 1);
         currentDamageText.text = $"current damage:{guitar.baseDamage + guitar.damagePerUpgrade * progression.damageLevel:0.##}";

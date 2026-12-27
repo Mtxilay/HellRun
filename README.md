@@ -23,6 +23,7 @@ Start play from `Assets/Scenes/BootStrap.unity` so services load before Home. Th
 | `AGENTS.md` | Context for AI coding tools: architecture, rules, conventions |
 | [CREDITS.md](CREDITS.md) | Asset authors, AI assistance and source details still awaiting confirmation |
 | [PERMISSIONS.md](PERMISSIONS.md) | Permissions in the audited Android manifest and who added them |
+| [INTEGRATION.md](INTEGRATION.md) | Google Mobile Ads setup, versions and integration correction |
 | [PERFORMANCE.md](PERFORMANCE.md) | Measured LG Q7 performance comparisons |
 | [EVENTS.md](EVENTS.md) | Analytics events, parameters and funnel |
 
@@ -34,6 +35,7 @@ Start play from `Assets/Scenes/BootStrap.unity` so services load before Home. Th
 - Milestone 6: [before uninstall](recordings/Before%20Uninstall.MOV) and [after reinstall](recordings/After%20Reinstall.MOV).
 - Milestone 7: [received events](recordings/Milestone7/event-browser.png) and [working funnel](recordings/Milestone7/funnel.png).
 - Milestone 8: [crystal recovery video](recordings/Milestone8/crystal-recovery-2x.mp4) and [return notification](recordings/Milestone8/notification.jpg).
+- Milestone 9: [successful rewarded-ad phone recording](recordings/Milestone9/rewarded-ad.MOV).
 
 Earlier milestone videos mentioned in the lecturer's feedback have not been recovered here; the links above identify the evidence actually stored in this repo.
 
@@ -62,6 +64,46 @@ The collection shows Basic Guitar and Hellfire Guitar once each. Hellfire starts
 Add music files to **`HellRun/Assets/Resources/Music/`**, then rebuild Android to include them. The `RandomMusic` component on Level's existing music AudioSource chooses a random song at run start and plays another when it ends. With multiple songs it avoids an immediate repeat; with one song it repeats that song. Keep music imports set to **Streaming**. Settings still controls the same AudioSource and music volume.
 
 The playlist contains the existing Chiptune Anime Rock Fusion track plus Ilay's four supplied MP3s. The Metallica cover is removed from the current project. No audio was downloaded from YouTube. Track credits and outstanding source/license records are in [CREDITS.md](CREDITS.md). Purchase/equip flow and track transitions await Ilay's manual testing; no Play-mode tests were run for these changes.
+
+## Milestone 9: a rewarded ad
+
+Branch: `milestone-9`.
+
+Google Mobile Ads Unity SDK **11.8.0** is installed through OpenUPM and pinned in the package manifest and lock file. The game uses Google's sample Android app ID and rewarded test-ad unit.
+
+Bootstrap initializes `IAdsService`: `AdMobAdsService` on Android and `DummyAdsService` in the Editor. The Editor dummy simulates a successful ad without displaying an ad screen.
+
+### Home reward badge
+
+The optional Watch & Earn badge is disabled until an ad is ready and its cooldown has expired. Its Button calls `AdBadge.WatchAdForCrystals` through the Inspector.
+
+Crystals are awarded only from Google's reward callback. The reward and claim time are saved together, and the Home balance refreshes afterward. Closing or failing to show an ad does not award crystals. The service releases the used ad and requests another.
+
+Rewards scale with lifetime crystals earned, including crystals already spent. Results round down to multiples of 10 and stay within the configured maximum. Existing saves start lifetime tracking from their current balance; earlier spending cannot be reconstructed accurately.
+
+These settings are configurable through UGS Remote Config in `development`:
+
+| Key | Type | Local default |
+| --- | --- | --- |
+| `adRewardBaseCrystals` | Integer | 25 |
+| `adRewardLifetimePercent` | Float | 1.0 |
+| `adRewardMaxCrystals` | Integer | 300 |
+
+With these defaults, the reward is 25 plus 1% of lifetime earnings, capped at 300, then rounded down to a multiple of 10. Ilay published the reward keys and confirmed a maximum of 300 in UGS. Restart from Bootstrap to fetch published changes.
+
+The normal cooldown is **86,400 seconds after a successful reward**. `Waiting Time Seconds` is editable on AdBadge for testing. A single persistent TimeManager broadcasts a tick each second; the badge calculates its own remaining time from the saved UTC claim time.
+
+### Build and phone evidence
+
+The Android Development build succeeded on **2026-12-27**, using Unity **6000.6.7f1**, IL2CPP, ARMv7 and ARM64. Its visible version is **1.0.1**, Android version code **1**, minimum API **26**, and target API **36**.
+
+[Successful rewarded-ad phone recording](recordings/Milestone9/rewarded-ad.MOV) - original recording supplied by Ilay, 18.91 seconds.
+
+Ilay confirmed that the recording demonstrates a successful phone ad and reward callback. The recording used a shortened test cooldown; the committed Home scene restores the normal 24-hour cooldown. Rebuild to apply that restored cooldown to the phone.
+
+Compilation passed. Early-close behavior, offline ad loading, cooldown persistence after restart, and a build from a clean checkout have not been independently verified for this milestone.
+
+See [INTEGRATION.md](INTEGRATION.md) for installation and SDK details, and [PERMISSIONS.md](PERMISSIONS.md) for the final merged-manifest audit.
 
 ## Architecture 14.11.26:
 

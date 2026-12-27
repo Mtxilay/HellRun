@@ -4,10 +4,14 @@
     "crystalsPerMonster": 5,
     "upgradeBaseCost": 100,
     "upgradeGrowth": 1.35,
-    "runSpeedGrowth": 1.1
+    "runSpeedGrowth": 1.1,
+    "adRewardBaseCrystals": 25,
+    "adRewardLifetimePercent": 1.0,
+    "adRewardMaxCrystals": 300
   },
   "types": {
     "upgradeGrowth": "FLOAT",
-    "runSpeedGrowth": "FLOAT"
+    "runSpeedGrowth": "FLOAT",
+    "adRewardLifetimePercent": "FLOAT"
   }
 }

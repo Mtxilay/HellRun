@@ -37,6 +37,16 @@ public class ScriptableObjectConfigService : IConfigService
             int cost = config.GetInt("upgradeBaseCost", Economy.upgradeBaseCost);
             float growth = config.GetFloat("upgradeGrowth", Economy.upgradeGrowth);
             float speedGrowth = config.GetFloat("runSpeedGrowth", RunSpeedGrowth);
+            int adBase = config.GetInt("adRewardBaseCrystals", Economy.adRewardBaseCrystals);
+            float adPercent = config.GetFloat("adRewardLifetimePercent", Economy.adRewardLifetimePercent);
+            int adMax = config.GetInt("adRewardMaxCrystals", Economy.adRewardMaxCrystals);
+            if (adBase >= 10 && adMax >= adBase && adPercent >= 0 &&
+                !float.IsNaN(adPercent) && !float.IsInfinity(adPercent))
+            {
+                Economy.adRewardBaseCrystals = adBase;
+                Economy.adRewardLifetimePercent = adPercent;
+                Economy.adRewardMaxCrystals = adMax;
+            }
             if (reward > 0) Economy.crystalsPerMonster = reward;
             if (cost > 0) Economy.upgradeBaseCost = cost;
             if (!float.IsNaN(growth) && !float.IsInfinity(growth) && growth >= 1) Economy.upgradeGrowth = growth;

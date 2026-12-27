@@ -14,6 +14,7 @@ public class BootStrap : MonoBehaviour
     private async void Start()
     {
         DontDestroyOnLoad(gameObject);
+        gameObject.AddComponent<TimeManager>();
         Services.Settings = new SettingsService(new PlayerPrefsSaveService());
 #if UNITY_ANDROID && !UNITY_EDITOR
         Services.Haptics = new AndroidHaptics();
@@ -34,6 +35,12 @@ public class BootStrap : MonoBehaviour
             await Task.WhenAll(Services.Save.LoadAsync(), config.LoadAsync());
         }
         Services.Analytics.ConfigAssigned(config.AssignmentId, config.RunSpeedGrowth);
+#if UNITY_ANDROID && !UNITY_EDITOR
+        Services.Ads = gameObject.AddComponent<AdMobAdsService>();
+#else
+        Services.Ads = gameObject.AddComponent<DummyAdsService>();
+#endif
+        Services.Ads.InitializeAds();
         ready = true;
         SceneManager.LoadScene("Home");
     }

@@ -62,8 +62,8 @@ public class SettingsMenu : MonoBehaviour
         sfxSlider.onValueChanged.AddListener(SetSfxVolume);
         if (createAccountButton != null) createAccountButton.onClick.AddListener(CreateAccount);
         if (signInButton != null) signInButton.onClick.AddListener(SignIn);
-        resumeButton.onClick.AddListener(Close);
-        backButton.onClick.AddListener(BackToMenu);
+        if (resumeButton != null) resumeButton.onClick.AddListener(Close);
+        if (backButton != null) backButton.onClick.AddListener(BackToMenu);
         if (remindersButton != null) remindersButton.onClick.AddListener(ToggleReminders);
         if (reminderYesButton != null) reminderYesButton.onClick.AddListener(AcceptReminder);
         if (reminderNoButton != null) reminderNoButton.onClick.AddListener(DeclineReminder);
@@ -105,14 +105,28 @@ public class SettingsMenu : MonoBehaviour
         panel.SetActive(true);
         bool home = SceneManager.GetActiveScene().name == "Home";
         Canvas.ForceUpdateCanvases();
-        var safeArea = (RectTransform)mixPanel.parent;
-        Vector2 available = safeArea.rect.size;
-        float scale = Mathf.Min(1, available.x * 0.9f / mixPanel.rect.width, available.y * 0.94f / mixPanel.rect.height);
-        mixPanel.localScale = Vector3.one * scale;
-        mixPanel.anchoredPosition = Vector2.zero;
+        FitPanel(mixPanel);
         if (accountForm != null) accountForm.SetActive(home);
         if (accountHint != null) accountHint.SetActive(!home);
         RefreshBackend();
+    }
+
+    private static void FitPanel(RectTransform content)
+    {
+        Vector2 available = ((RectTransform)content.parent).rect.size;
+        if (available.x <= 0 || available.y <= 0 || content.rect.width <= 0 || content.rect.height <= 0) return;
+        float scale = Mathf.Min(1, available.x * 0.92f / content.rect.width,
+            available.y * 0.94f / content.rect.height);
+        content.localScale = Vector3.one * scale;
+        content.anchoredPosition = Vector2.zero;
+    }
+
+    private void OnRectTransformDimensionsChange()
+    {
+        if (!isOpen || mixPanel == null) return;
+        FitPanel(mixPanel);
+        if (reminderQuestion != null && reminderQuestion.activeSelf)
+            FitPanel((RectTransform)reminderQuestion.transform);
     }
 
     public void Close()
@@ -170,13 +184,7 @@ public class SettingsMenu : MonoBehaviour
         if (reminderQuestion == null || askingReminderPermission) return;
         reminderOpenedFromSettings = isOpen;
         Open();
-        var questionRect = (RectTransform)reminderQuestion.transform;
-        var safeArea = (RectTransform)questionRect.parent;
-        Vector2 available = safeArea.rect.size;
-        float scale = Mathf.Min(1, available.x * 0.9f / questionRect.rect.width,
-            available.y * 0.9f / questionRect.rect.height);
-        questionRect.localScale = Vector3.one * scale;
-        questionRect.anchoredPosition = Vector2.zero;
+        FitPanel((RectTransform)reminderQuestion.transform);
         mixPanel.gameObject.SetActive(false);
         reminderQuestion.SetActive(true);
     }
@@ -264,7 +272,7 @@ public class SettingsMenu : MonoBehaviour
             return;
         }
         accountBusy = true;
-        createAccountButton.interactable = signInButton.interactable = resumeButton.interactable = backButton.interactable = false;
+        SetAccountButtonsInteractable(false);
         syncStatusText.text = create ? "CREATING ACCOUNT..." : "RESTORING PROGRESS...";
         try
         {
@@ -295,8 +303,16 @@ public class SettingsMenu : MonoBehaviour
         {
             accountBusy = false;
             if (this != null)
-                createAccountButton.interactable = signInButton.interactable = resumeButton.interactable = backButton.interactable = true;
+                SetAccountButtonsInteractable(true);
         }
+    }
+
+    private void SetAccountButtonsInteractable(bool interactable)
+    {
+        if (createAccountButton != null) createAccountButton.interactable = interactable;
+        if (signInButton != null) signInButton.interactable = interactable;
+        if (resumeButton != null) resumeButton.interactable = interactable;
+        if (backButton != null) backButton.interactable = interactable;
     }
 
     private static string AccountError(Exception error, bool create)

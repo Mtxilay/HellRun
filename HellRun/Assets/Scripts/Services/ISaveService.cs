@@ -9,6 +9,7 @@ public interface ISaveService
     void SaveNow();
     void SaveRunCrystals(int crystals);
     void CompleteRun(bool awardCrystals);
+    bool ClaimAdReward(int crystals, System.DateTime rewardTimeUtc, int waitingTimeSeconds);
 }
 
 

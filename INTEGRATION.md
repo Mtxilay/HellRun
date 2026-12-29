@@ -53,6 +53,8 @@ During implementation, the click was connected both through code using AddListen
 
 The automatic listener was removed. The final setup uses one Inspector call to `AdBadge.WatchAdForCrystals`. Readiness checks still prevent an unavailable or already-showing ad from being requested.
 
+The relevant line in Unity 6.6's [UnityEvent.Invoke documentation](https://docs.unity3d.com/6000.6/Documentation/ScriptReference/Events.UnityEvent.Invoke.html) is: "Invoke all registered callbacks both runtime and persistent." The Inspector binding is persistent, while AddListener registers a runtime callback; keeping one binding avoids the two paths.
+
 An earlier custom callback queue was also replaced with Google's documented `MobileAdsEventExecutor.ExecuteInUpdate` helper. The queue approach was valid, but unnecessary for this project.
 
 ## Documentation checked
@@ -71,4 +73,4 @@ The Editor dummy intentionally displays no ad screen. It waits one second and in
 
 The first IL2CPP build attempt failed with "LLVM ERROR: out of memory". A later build succeeded. No specific memory-setting change is claimed as a verified fix.
 
-A build from a clean checkout has not yet been verified.
+A build after a clean pull on a second laptop has not yet been verified. This is required by the written Milestone 9 assignment.

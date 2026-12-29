@@ -2,7 +2,7 @@
 
 ## 2026-12-27 — Optional rewarded crystals
 
-Chose: place Watch & Earn on Home, available every 24 hours after a successful reward. Scale crystals with lifetime earnings, round down to tens, and configure the base, percentage and cap through UGS. The current maximum is 300 crystals. Keep an Inspector cooldown for testing and one shared ticker for countdown displays.
+Chose: place Watch & Earn on Home so it stays optional and never interrupts combat, available every 24 hours after a successful reward. Scale crystals with lifetime earnings, round down to tens, and configure the base, percentage and cap through UGS. The current maximum is 300 crystals. Keep an Inspector cooldown for testing and one shared ticker for countdown displays.
 AI: implemented the services and badge; Ilay chose the rules and confirmed the phone ad/reward callback.
 Who: Ilay.
 

@@ -101,7 +101,7 @@ The Android Development build succeeded on **2026-12-27**, using Unity **6000.6.
 
 Ilay confirmed that the recording demonstrates a successful phone ad and reward callback. The recording used a shortened test cooldown; the committed Home scene restores the normal 24-hour cooldown. Rebuild to apply that restored cooldown to the phone.
 
-Compilation passed. Early-close behavior, offline ad loading, cooldown persistence after restart, and a build from a clean checkout have not been independently verified for this milestone.
+Compilation passed. Early-close behavior, offline ad loading and cooldown persistence after restart have not been independently verified for this milestone. The written assignment also requires a build after a clean pull on a second laptop; that check is still pending. The supplied 18.91-second recording is shorter than the requested 20-30 seconds.
 
 See [INTEGRATION.md](INTEGRATION.md) for installation and SDK details, and [PERMISSIONS.md](PERMISSIONS.md) for the final merged-manifest audit.
 

@@ -73,4 +73,10 @@ The Editor dummy intentionally displays no ad screen. It waits one second and in
 
 The first IL2CPP build attempt failed with "LLVM ERROR: out of memory". A later build succeeded. No specific memory-setting change is claimed as a verified fix.
 
-A build after a clean pull on a second laptop has not yet been verified. This is required by the written Milestone 9 assignment.
+### Clean-pull verification on a second computer - 2026-12-29
+
+Ilay supplied a fresh-clone verification report and both build logs for `milestone-9` at commit `5333f7e29efbf8d0068bd6625e6a3944e2505181`. On a second Windows 10 Pro computer, Unity 6000.6.7f1 resolved Google Mobile Ads 11.8.0 and External Dependency Manager 2.1.1, compiled with no C# errors, and built the Android APK with **0 errors and 25 warnings**. BuildPipeline.BuildPlayer took **13 minutes 32.12 seconds**.
+
+The report identifies the second machine as an ASUS desktop, not a laptop. It states that no tracked project source fixes were needed and that the temporary Editor build helper was removed afterward. The machine's existing Unity/Android installation and certificate trust setup were reused.
+
+[Verification details and logs](recordings/Milestone9/clean-build/verification.md). Credential/session-related lines were redacted before publishing the logs.

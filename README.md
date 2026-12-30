@@ -101,7 +101,9 @@ The Android Development build succeeded on **2026-12-27**, using Unity **6000.6.
 
 Ilay confirmed that the recording demonstrates a successful phone ad and reward callback. The recording used a shortened test cooldown; the committed Home scene restores the normal 24-hour cooldown. Rebuild to apply that restored cooldown to the phone.
 
-Compilation passed. Early-close behavior, offline ad loading and cooldown persistence after restart have not been independently verified for this milestone. The written assignment also requires a build after a clean pull on a second laptop; that check is still pending. The supplied 18.91-second recording is shorter than the requested 20-30 seconds.
+Compilation passed. Early-close behavior, offline ad loading and cooldown persistence after restart have not been independently verified for this milestone.
+
+On **2026-12-29**, Ilay supplied a successful clean-pull verification from a second Windows 10 Pro computer: Unity **6000.6.7f1**, commit **5333f7e2**, packages resolved, **0 C# errors**, and an Android APK built with **0 errors and 25 warnings**. The supplied report identifies an **ASUS desktop**; the assignment calls it a second laptop. See the [verification report and build logs](recordings/Milestone9/clean-build/verification.md).
 
 See [INTEGRATION.md](INTEGRATION.md) for installation and SDK details, and [PERMISSIONS.md](PERMISSIONS.md) for the final merged-manifest audit.
 
